@@ -1,4 +1,4 @@
-package test.java.dk.aau.ppsh.backend.order;
+package dk.aau.ppsh.backend.order;
 
 import dk.aau.ppsh.backend.menu.MenuItem;
 import dk.aau.ppsh.backend.order.OrderItem;
@@ -19,11 +19,11 @@ import java.util.*;
 final class TestData {
     // Field names of ids and relations. If a test fails with "TestData: no field...", fix the name here.
     static final String ORDER_ID = "orderId";
-    static final String ORDER_TABLE = "table";
+    static final String ORDER_TABLE = "restaurantTable";
     static final String ORDER_WAITER = "waiter";
     static final String ORDER_ITEMS = "items";
     static final String ITEM_ID = "orderItemId";
-    static final String ITEM_ORDER = "order";
+    static final String ITEM_ORDER = "restaurantOrder";
     static final String ITEM_MENU = "menuItem";
 
     /** Fixed "now", so no test depends on the real clock. */
@@ -60,7 +60,7 @@ final class TestData {
         set(m, "dishNumber", dishNumber);
         set(m, "name", name);
         set(m, "price", price);
-        set(m, "station", stations);
+        set(m, "station", station);
         set(m, "outOfStock", false);
         set(m, "category", "Test");
         return m;
@@ -84,7 +84,7 @@ final class TestData {
     }
 
     /** An unsent line on the order. It's also added to the order's items list. */
-    @SppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
     static OrderItem line(int id, RestaurantOrder order, MenuItem dish, int quantity, String note) {
         OrderItem item = create(OrderItem.class);
         set(item, ITEM_ID, id);
@@ -104,6 +104,9 @@ final class TestData {
         items.add(item);
         return item;
     }
+
+    static OrderItem sent(OrderItem item, LocalDateTime at)   { set(item, "sentAt", at);   return item; }
+    static OrderItem voided(OrderItem item, LocalDateTime at) { set(item, "voidedAt", at); return item; }
 
     // --- Reflection helpers ---
 
@@ -129,11 +132,21 @@ final class TestData {
         }
     }
 
+    static Object get(Object target, String name) {
+    try {
+        Field f = field(target.getClass(), name);
+        f.setAccessible(true);
+        return f.get(target);
+    } catch (IllegalAccessException e) {
+        throw new IllegalStateException(e);
+    }
+    }
+
     private static Field field(Class<?> type, String name) {
         for (Class<?> c = type; c != null; c = c.getSuperclass()) {
             try { return c.getDeclaredField(name); } catch (NoSuchFieldException ignored) {}
         }
-        throw new IllegalStateException("TestData: no field '" + name + "' on ") + type.getSimpleName();
+        throw new IllegalStateException("TestData: no field '" + name + "' on " + type.getSimpleName());
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
