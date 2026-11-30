@@ -12,6 +12,9 @@ public final class OrderDtos {
 
     // --- Requests ---
     public record CreateOrderRequest(@NotNull Integer tableNumber, @NotNull Integer waiterId) {}
+    
+    // What the frontend sends. The waiter is NOT is here: it's whoever is logged in.
+    public record OpenOrderRequest(@NotNull Integer tbleNumber) {}
 
     public record AddItemRequest(
         @NotNull Integer itemId,
