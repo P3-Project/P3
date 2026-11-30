@@ -72,7 +72,7 @@ private void expect400(String json, String field, String message) throws Excepti
 void c1() throws Exception {
         expect400(body(null, "2026-12-01", "19:00", 2), "customerName", "Navn er påkrævet");
 }
-// C2: A reservation without a date or time gives 400. 
+// C2: A reservation without a date or a time gives 400. 
 @Test @DisplayName("C2: no date or time gives 400")
 void c2() throws Exception {
         expect400(body("Mette", null, "19:00", 2), "resDate", "Dato er påkrævet");
@@ -99,7 +99,7 @@ void c4() throws Exception {
        .andExpect(jsonPath("$.tables").isEmpty());
        }
 
-// C5: Unknown reservation will give 404 and cancelling a completed reservation will give 409. 
+// C5: An unknown reservation will give 404, and cancelling a completed reservation will give 409. 
 @Test @DisplayName("C5: 404 and 409 keep their status and message")
 void c5() throws Exception {
 when(reservations.findById(99)).thenReturn(Optional.empty());
