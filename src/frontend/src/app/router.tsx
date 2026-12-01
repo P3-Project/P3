@@ -20,6 +20,7 @@ import Reservation from "@/pages/reservation/Reservation";
 //import MenuEdit from "@/pages/admin/MenuEdit";
 import LogInPage from "@/pages/admin/LogIn";
 import NotFound from "@/pages/NotFound";
+import { RequireRole } from "@/components/layout/RequireRole";
 
 export const router = createBrowserRouter([
     {
@@ -35,7 +36,7 @@ export const router = createBrowserRouter([
     {
         // Waiter: tablet
         path: "/waiter",
-        element: <StaffLayout title="Tjener" />,
+        element: <RequireRole roles={["WAITER", "MANAGER"]}><StaffLayout title="Tjener" /></RequireRole>,
         children: [
             { index: true, element: <TablesPage />, handle: { fullBleed: true } },               // "/waiter"   
             { path: "history", element: <OrderHistory /> },                                      // "/waiter/history"
@@ -45,7 +46,7 @@ export const router = createBrowserRouter([
     },
     {
         path: "/kitchen",
-        element: <StaffLayout title="Køkken" />,
+        element: <RequireRole roles={["KITCHEN", "MANAGER"]}><StaffLayout title="Køkken" /></RequireRole>,
         children: [
             {index: true, element: <Navigate to="overview" replace />},
             {path: "overview", element: <OverviewScreen />},
@@ -55,7 +56,7 @@ export const router = createBrowserRouter([
     },
     {
         path: "/reservation",
-        element: <StaffLayout title="Reservation" />,
+        element: <RequireRole roles={["WAITER", "MANAGER"]}><StaffLayout title="Reservation" /></RequireRole>,
         children: [
             {index: true, element: <Navigate to="overview" replace />},
             {path: "overview", element: <OverviewScreen />},
