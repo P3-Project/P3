@@ -56,6 +56,7 @@ public class SecurityConfig {
             .requestMatchers("/api/staff/**", "/api/customers/**").hasAnyRole("MANAGER")
 
             //Everyone who is logged in may read the menu
+            .requestMatchers(HttpMethod.GET, "/api/menu/**").permitAll()
             .requestMatchers("/api/menu/**").authenticated()
 
             // Anything not listed above is closed, so a new endpoint is never open by mistake
