@@ -4,20 +4,17 @@ import { CustomerLayout } from "@/components/layout/CustomerLayout";
 import { StaffLayout } from "@/components/layout/StaffLayout";
 
 import OrderHistory from "@/pages/waiter/OrderHistory";
-
+import Reservation from "@/pages/reservation/Reservation";
 import TablesPage from "@/pages/waiter/TablesPage";
 import TableOrderPage from "@/pages/waiter/TableOrderPage";
 
 import Frontpage from "@/pages/customer/Frontpage";
 import Menupage from "@/pages/customer/Menupage";
-//import TableOverview from "@/pages/waiter/TableOverview";
-//import NewOrder from "@/pages/waiter/MewOrder";
-//import Order from "@/pages/waiter/Order";
+
 import PizzaScreen from "@/pages/kitchen/PizzaScreen";
 import GrillScreen from "@/pages/kitchen/GrillScreen";
 import OverviewScreen from "@/pages/kitchen/OverviewScreen";
-import Reservation from "@/pages/reservation/Reservation";
-//import MenuEdit from "@/pages/admin/MenuEdit";
+
 import LogInPage from "@/pages/admin/LogIn";
 import NotFound from "@/pages/NotFound";
 import { RequireRole } from "@/components/layout/RequireRole";
@@ -40,8 +37,8 @@ export const router = createBrowserRouter([
         children: [
             { index: true, element: <TablesPage />, handle: { fullBleed: true } },               // "/waiter"   
             { path: "history", element: <OrderHistory /> },                                      // "/waiter/history"
-            { path: ":tableNumber", element: <TableOrderPage />, handle: { fullBleed: true } },  // "/waiter/5"
-            { path: "reservations", element: <Reservation /> },                               // "/waiter/reservations"
+            { path: ":tableNumber", element: <TableOrderPage />, handle: { fullBleed: true } },  // "/waiter/5" {tableNumber}
+            { path: "reservations", element: <Reservation /> },                                  // "/waiter/reservations"
         ],
     },
     {
@@ -58,10 +55,10 @@ export const router = createBrowserRouter([
         path: "/reservation",
         element: <RequireRole roles={["WAITER", "MANAGER"]}><StaffLayout title="Reservation" /></RequireRole>,
         children: [
-            {index: true, element: <Navigate to="overview" replace />},
-            {path: "overview", element: <OverviewScreen />},
-            {path: "pizza", element: <PizzaScreen />},
-            {path: "grill", element: <GrillScreen />}
+            { index: true, element: <Reservation />, handle: { fullBleed: true } },               // "/waiter"   
+            { path: "history", element: <OrderHistory /> },                                       // "/waiter/history"
+            { path: ":tableNumber", element: <TableOrderPage />, handle: { fullBleed: true } },   // "/waiter/5" {tableNumber}
+            { path: "reservations", element: <Reservation /> },                                   // "/waiter/reservations"             
         ]
     },
     {
