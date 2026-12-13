@@ -2,6 +2,9 @@ import { useState } from "react";
 import { CalendarIcon, ClockIcon } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createReservation } from "../../features/Reservation/reservationApi";
+import type { NewReservation } from "../../features/Reservation/reservationApi";
+import TableMap from "../../features/Reservation/TableMap";
+import { assignTables } from "../../features/Reservation/tablesApi";
 
 // Today's date as "yyyy-mm-dd" in local time.
 // (toISOString() would use UTC and could give yesterday's date just after midnight.)
@@ -90,17 +93,29 @@ export default function NewReservationForm() {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  // Table numbers the waiter has tapped on the floor plan.
+  const [tables, setTables] = useState<number[]>([]);
 
   const queryClient = useQueryClient();
 
   // useMutation = React Query's tool for CHANGING data (useQuery is for reading)
   const mutation = useMutation({
-    mutationFn: createReservation,
+    // Two steps: create the reservation, then put it on the chosen tables.
+    // Assigning needs the id, which only exists once the reservation is saved.
+    mutationFn: async (data: NewReservation) => {
+      const reservation = await createReservation(data);
+      if (tables.length > 0) {
+        await assignTables(reservation.reservationId, tables);
+      }
+      return reservation;
+    },
     onSuccess: () => {
       // Marks every query whose key starts with "reservations" as stale,
       // so the table on the right fetches the list again by itself.
       queryClient.invalidateQueries({ queryKey: ["reservations"] });
+      queryClient.invalidateQueries({ queryKey: ["tables"] });
       setForm(emptyForm());
+      setTables([]);
       setError(null);
       setSaved(true);
     },
@@ -231,6 +246,17 @@ export default function NewReservationForm() {
             className={inputClass}
           />
         </label>
+
+        <div className={labelClass}>
+          Bord
+          <TableMap
+            date={form.resDate}
+            time={form.resTime}
+            guests={Number(form.numberOfGuests) || 0}
+            value={tables}
+            onChange={setTables}
+          />
+        </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
         {saved && (

@@ -12,6 +12,15 @@ public class RestaurantTable{
     private Integer tableNumber;
     private Integer seats; // column name is the same, so no @Column needed
 
+    // Where the table stands. 'area' keeps the rooms apart; posX and posY are
+    // grid squares on that room's floor plan, used by the reservation screen.
+    private String area;
+    @Column(name="pos_x") private Integer posX;
+    @Column(name="pos_y") private Integer posY;
+
     public Integer getTableNumber() {return tableNumber;}
     public Integer getSeats() {return seats;}
+    public String getArea() {return area;}
+    public Integer getPosX() {return posX;}
+    public Integer getPosY() {return posY;}
 }
