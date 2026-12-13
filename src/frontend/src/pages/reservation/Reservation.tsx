@@ -1,42 +1,36 @@
-import { useQuery } from "@tanstack/react-query";
 import NewReservationForm from "./NewReservationForm";
 import UpcomingReservations from "./UpcomingReservations";
 import EarlierReservations from "./EarlierReservations";
-import { getReservations } from "../../features/Reservation/reservationApi";
+import { useUpcomingReservations } from "../../features/Reservation/useReservations";
 
-export default function Reservation() {
+// Today's date as "yyyy-mm-dd" in local time
+function todayIso() {
   const today = new Date();
-  const date = [
+  return [
     today.getFullYear(),
     String(today.getMonth() + 1).padStart(2, "0"),
     String(today.getDate()).padStart(2, "0"),
   ].join("-");
+}
 
-  const {
-    data: reservations = [],
-    isLoading,
-    isError,
-  } = useQuery({
-    queryKey: ["reservations", date],
-    queryFn: () => getReservations(date),
-  });
-
-  // if (isLoading) return <p>Indlæser reservationer...</p>;
-  // if (isError) return <p>Kunne ikke hente reservationer.</p>;
+// The reservation page: new reservation on the left, today's guests on the right.
+export default function Reservation() {
+  const date = todayIso();
+  const { data: reservations = [], isLoading, isError } = useUpcomingReservations(date);
 
   return (
-    <>
-      <div className="grid items-start gap-6 lg:grid-cols-[380px_1fr]">
+    // max-w-7xl: on a big PC screen the tables stay readable instead of stretching across 1900 px.
+    // On the iPad (about 1180 px wide) this changes nothing.
+    <div className="mx-auto max-w-7xl space-y-6">
+      <div className="grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
         <NewReservationForm />
 
         {isLoading && <p>Indlæser reservationer...</p>}
         {isError && <p>Kunne ikke hente reservationer.</p>}
-        {!isLoading && !isError && (
-          <UpcomingReservations reservations={reservations} />
-        )}
+        {!isLoading && !isError && <UpcomingReservations reservations={reservations} />}
       </div>
 
       <EarlierReservations today={date} />
-    </>
+    </div>
   );
 }

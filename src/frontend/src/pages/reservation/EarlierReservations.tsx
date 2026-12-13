@@ -61,12 +61,13 @@ export default function EarlierReservations({ today }: EarlierReservationsProps)
             <table className="w-full border-collapse text-left">
               <thead className="bg-[#F8F4EE] text-gray-900">
                 <tr className="border-b border-gray-200">
-                  <th className="px-4 py-4">Dato</th>
-                  <th className="px-4 py-4">Tid</th>
-                  <th className="px-4 py-4">Navn</th>
-                  <th className="px-4 py-4">Gæster</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Ønsker</th>
+                {/* Same column widths as "Kommende reservationer", so the two tables line up */}
+                <th className="w-36 px-4 py-4">Dato</th>
+                <th className="w-20 px-4 py-4">Tid</th>
+                <th className="px-4 py-4">Navn</th>
+                <th className="w-20 px-4 py-4">Gæster</th>
+                <th className="w-32 px-4 py-4">Status</th>
+                <th className="px-4 py-4">Ønsker</th>
                 </tr>
               </thead>
 

@@ -54,13 +54,10 @@ export const router = createBrowserRouter([
         ]
     },
     {
-        path: "/reservation",
+        path: "/waiter/reservations",
         element: <StaffLayout title="Reservation" />,
         children: [
-            {index: true, element: <Navigate to="overview" replace />},
-            {path: "overview", element: <OverviewScreen />},
-            {path: "pizza", element: <PizzaScreen />},
-            {path: "grill", element: <GrillScreen />}
+            {index: true, element: <Reservation/>, handle: { fullBleed: true }},
         ]
     },
     {

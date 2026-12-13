@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CalendarIcon, ClockIcon } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createReservation } from "../../features/Reservation/reservationApi";
+import { createReservation, type Reservation } from "../../features/Reservation/reservationApi";
 
 // Today's date as "yyyy-mm-dd" in local time.
 // (toISOString() would use UTC and could give yesterday's date just after midnight.)
@@ -89,23 +89,23 @@ function PickerField({
 export default function NewReservationForm() {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<Reservation | null>(null);
 
   const queryClient = useQueryClient();
 
   // useMutation = React Query's tool for CHANGING data (useQuery is for reading)
   const mutation = useMutation({
     mutationFn: createReservation,
-    onSuccess: () => {
+    onSuccess: (reservation) => {
       // Marks every query whose key starts with "reservations" as stale,
       // so the table on the right fetches the list again by itself.
       queryClient.invalidateQueries({ queryKey: ["reservations"] });
       setForm(emptyForm());
       setError(null);
-      setSaved(true);
+      setSaved(reservation);
     },
     onError: (err) => {
-      setSaved(false);
+      setSaved(null);
       setError(err.message || "Kunne ikke gemme reservationen");
     },
   });
@@ -117,7 +117,7 @@ export default function NewReservationForm() {
     >,
   ) {
     setForm({ ...form, [e.target.name]: e.target.value });
-    setSaved(false);
+    setSaved(null);
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -234,7 +234,13 @@ export default function NewReservationForm() {
 
         {error && <p className="text-sm text-red-600">{error}</p>}
         {saved && (
-          <p className="text-sm text-green-700">Reservationen er gemt.</p>
+          // Built from what the server saved, not from the form, so it is what is really booked
+          <p role="status" className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">
+            Gemt: {saved.customerName}, {saved.numberOfGuests}{" "}
+            {saved.numberOfGuests === 1 ? "gæst" : "gæster"}, {formatDate(saved.resDate)} kl.{" "}
+            {saved.resTime.slice(0, 5)}
+            {saved.specialRequest && ` · ${saved.specialRequest}`}
+          </p>
         )}
 
         <button
