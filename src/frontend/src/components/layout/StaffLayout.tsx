@@ -1,6 +1,5 @@
 import { Link, NavLink, Outlet, useMatches, useNavigate } from "react-router";
 import { ChevronDown } from "lucide-react";
-import { LogoutButton } from "./LogoutButton";
 
 import {
     DropdownMenu,
@@ -126,7 +125,6 @@ export function StaffLayout({ title }: { title: SectionName }) {
                             );
                         })}
                     </div>
-                    <LogoutButton/>
                 </nav>
             </header>
             <main className="min-h-0 flex-1 overflow-y-auto">

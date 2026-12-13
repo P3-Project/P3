@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { OrderDto, OrderItemDto } from "./history";
 
+// TODO: take this from the logged-in staff member once login is connected
 // 2 = Mads Nielsen (S002) in the test data.
 export const CURRENT_WAITER_ID = 2;
 
@@ -23,7 +24,7 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
 
 const api = {
     open: () => request<OrderDto[]>("?open=true"),
-    create: (tableNumber: number) => request<OrderDto>("", "POST", { tableNumber }),
+    create: (tableNumber: number) => request<OrderDto>("", "POST", { tableNumber, waiterId: CURRENT_WAITER_ID }),
     addItem: (orderId: number, itemId: number) => request<OrderDto>(`/${orderId}/items`, "POST", { itemId, quantity: 1, note: null }),
     updateItem: (orderId: number, line: OrderItemDto, quantity: number, note: string | null) =>
         request<OrderDto>(`/${orderId}/items/${line.orderItemId}`, "PUT", { quantity, note }),
