@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { playBell } from "@/lib/bell";
 
 // ---------- Types: mirror KitchenItemDto in OrderDtos.java ----------
 
@@ -51,6 +52,12 @@ export function useKitchenQueue(station?: Station) {
   });
 }
 
+// What the kitchen sends when it taps ✓ or "Alt færdig"
+export type CompleteRequest = {
+  ids: number[]; // several ids at once, so "Alt færdig" on a ticket is one tap
+  ringBell: boolean; // true when these were the last dishes on the ticket = the table's food is ready
+};
+
 // Mark dishes as done: the dish disappears from the screen immediately,
 // and comes back only if the server says no. Feels instant on the iPad.
 export function useCompleteItems() {
@@ -58,9 +65,9 @@ export function useCompleteItems() {
 
   return useMutation({
     // Several ids at once, so "Alt færdig" on a ticket is one tap
-    mutationFn: (ids: number[]) => Promise.all(ids.map(completeItem)),
+    mutationFn: ({ ids }: CompleteRequest) => Promise.all(ids.map(completeItem)),
 
-    onMutate: async (ids) => {
+    onMutate: async ({ ids }) => {
       await queryClient.cancelQueries({ queryKey: ["kitchen"] }); // stop a refresh from overwriting us
       const before = queryClient.getQueriesData<KitchenItem[]>({ queryKey: ["kitchen"] });
       // Remove the dishes from every kitchen list (Oversigt, Pizza, Grill)
@@ -69,7 +76,12 @@ export function useCompleteItems() {
       );
       return { before }; // remembered so we can undo
     },
-    onError: (_error, _ids, context) => {
+    // Ring only after the server has saved it, so the bell never call a waiter for food that isn't "done".
+    // (Set here on the hook and not in mutate(), so it also rings when two tickets are finished quickly.)
+    onSuccess: (_result, { ringBell }) => {
+      if (ringBell) playBell();
+    },
+    onError: (_error, _request, context) => {
       // Put the lists back the way they were
       context?.before.forEach(([key, data]) => queryClient.setQueryData(key, data));
     },

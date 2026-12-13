@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { CalendarIcon, ClockIcon } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
+import { nearestSlot } from "../..//features/Reservation/timeSlots";
+import TimeSelect from "./TimeSelect";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createReservation } from "../../features/Reservation/reservationApi";
+import { createReservation, type Reservation } from "../../features/Reservation/reservationApi";
 
 // Today's date as "yyyy-mm-dd" in local time.
 // (toISOString() would use UTC and could give yesterday's date just after midnight.)
@@ -89,23 +91,23 @@ function PickerField({
 export default function NewReservationForm() {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<Reservation | null>(null);
 
   const queryClient = useQueryClient();
 
   // useMutation = React Query's tool for CHANGING data (useQuery is for reading)
   const mutation = useMutation({
     mutationFn: createReservation,
-    onSuccess: () => {
+    onSuccess: (reservation) => {
       // Marks every query whose key starts with "reservations" as stale,
       // so the table on the right fetches the list again by itself.
       queryClient.invalidateQueries({ queryKey: ["reservations"] });
       setForm(emptyForm());
       setError(null);
-      setSaved(true);
+      setSaved(reservation);
     },
     onError: (err) => {
-      setSaved(false);
+      setSaved(null);
       setError(err.message || "Kunne ikke gemme reservationen");
     },
   });
@@ -117,7 +119,7 @@ export default function NewReservationForm() {
     >,
   ) {
     setForm({ ...form, [e.target.name]: e.target.value });
-    setSaved(false);
+    setSaved(null);
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -134,7 +136,7 @@ export default function NewReservationForm() {
       customerName: form.customerName.trim(),
       customerPhone: form.customerPhone.trim() || null, // empty -> null
       resDate: form.resDate, // "2026-11-22" -> LocalDate
-      resTime: form.resTime, // "18:30"      -> LocalTime
+      resTime: nearestSlot(), // "18:30"      -> LocalTime
       numberOfGuests: Number(form.numberOfGuests), // "4"          -> 4
       specialRequest: form.specialRequest.trim() || null,
     });
@@ -145,10 +147,12 @@ export default function NewReservationForm() {
     "w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-gray-400 focus:border-gray-400";
 
   return (
-    <section className="w-full rounded-xl border border-gray-200 bg-white p-6">
+      // @container: the form looks at its OWN width, not the screen's. Narrow (next to the list)
+      // -> one column. Wide (above the list on a smaller screen) -> two columns, so it isn't so tall.
+      <section className="@container w-full rounded-xl border border-gray-200 bg-white p-6">
       <h2 className="text-xl font-semibold text-gray-900">Ny reservation</h2>
 
-      <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
+      <form onSubmit={handleSubmit} className="mt-6 grid gap-5 @lg:grid-cols-2">
         <label className={labelClass}>
           Navn
           <input
@@ -189,17 +193,12 @@ export default function NewReservationForm() {
 
           <label className={labelClass}>
             Tidspunkt
-            <PickerField
-              type="time"
+            {/* Only quarter hours in opening hours can be chosen, so the browser never rejects the time */}
+            <TimeSelect
               name="resTime"
-              min="00:00"
-              step={900} // 15-minute steps
               value={form.resTime}
               onChange={handleChange}
-              display={form.resTime}
-              placeholder="Vælg tid"
-              icon={<ClockIcon className="size-4 text-gray-500" />}
-            />
+              className={inputClass} />
           </label>
         </div>
 
@@ -220,7 +219,7 @@ export default function NewReservationForm() {
           </select>
         </label>
 
-        <label className={labelClass}>
+        <label className={`$labelClass @lg:col-span-2`}>
           Bemærkninger (valgfrit)
           <textarea
             name="specialRequest"
@@ -232,15 +231,21 @@ export default function NewReservationForm() {
           />
         </label>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-600 @lg:col-span-2">{error}</p>}
         {saved && (
-          <p className="text-sm text-green-700">Reservationen er gemt.</p>
+          // Built from what the server saved, not from the form, so it is what is really booked
+          <p role="status" className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800 @lg:col-span-2">
+            Gemt: {saved.customerName}, {saved.numberOfGuests}{" "}
+            {saved.numberOfGuests === 1 ? "gæst" : "gæster"}, {formatDate(saved.resDate)} kl.{" "}
+            {saved.resTime.slice(0, 5)}
+            {saved.specialRequest && ` · ${saved.specialRequest}`}
+          </p>
         )}
 
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="rounded-lg bg-[#5A6B2A] py-3 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+          className="@lg:col-span-2 rounded-lg bg-[#5A6B2A] py-3 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
         >
           {mutation.isPending ? "Gemmer..." : "Gem reservation"}
         </button>

@@ -1,11 +1,9 @@
 package dk.aau.ppsh.backend.order;
 
 import dk.aau.ppsh.backend.order.OrderDtos.*;
-import dk.aau.ppsh.backend.auth.StaffPrincipal;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import java.util.List;
 
 @RestController
@@ -34,10 +32,7 @@ public class OrderController {
     // Start an order for a table
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public OrderDto create(@Valid @RequestBody CreateOrderRequest req, @AuthenticationPrincipal StaffPrincipal me) { 
-        // The waiter is the logged-in staff member, never an id the browser sends
-        return service.create(new CreateOrderRequest(req.tableNumber(), me.staffId()));
-    }
+    public OrderDto create(@Valid @RequestBody CreateOrderRequest req) { return service.create(req); }
 
     @PostMapping("/{orderId}/items")
     @ResponseStatus(HttpStatus.CREATED)

@@ -2,6 +2,8 @@ import { Ban, Check, CheckCheck, WifiOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { toTitleCase } from "@/lib/format";
+import { unlockBell } from "@/lib/bell";
+
 import {
     groupIntoTickets,
     useAcknowledgeVoid,
@@ -84,7 +86,11 @@ export function KitchenBoard({ station }: { station?: Station }) {
                             ticket={ticket}
                             isOldest={index === 0}
                             showStation={!station} // only useful on the overview
-                            onComplete={(ids) => complete.mutate(ids)}
+                            onComplete={(ids) => { 
+                                unlockBell(); // must happens inside the tap, or the iPad stays silent
+                                // All remaining dishes on this ticket done -> the table's food is ready -> ring
+                                complete.mutate({ ids, ringBell: ids.length === ticket.items.length });
+                            }}
                         />
                     ))}
                 </div>
