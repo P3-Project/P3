@@ -66,6 +66,7 @@ export default function EarlierReservations({ today }: EarlierReservationsProps)
                 <th className="w-20 px-4 py-4">Tid</th>
                 <th className="px-4 py-4">Navn</th>
                 <th className="w-20 px-4 py-4">Gæster</th>
+                <th className="w-20 px-4 py-4">Bord</th>
                 <th className="w-32 px-4 py-4">Status</th>
                 <th className="px-4 py-4">Ønsker</th>
                 </tr>
@@ -74,7 +75,7 @@ export default function EarlierReservations({ today }: EarlierReservationsProps)
               <tbody>
                 {reservations.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                    <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
                       Ingen tidligere reservationer
                     </td>
                   </tr>
@@ -87,6 +88,10 @@ export default function EarlierReservations({ today }: EarlierReservationsProps)
                     <td className="px-4 py-4">{reservation.resTime.slice(0, 5)}</td>
                     <td className="px-4 py-4">{reservation.customerName}</td>
                     <td className="px-4 py-4">{reservation.numberOfGuests}</td>
+                    {/* The tables the guests had, e.g. "3 + 4". A dash if they never got one (cancelled, no-show). */}
+                    <td className="px-4 py-4 tabular-nums">
+                      {reservation.tables.length > 0 ? reservation.tables.join(" + ") : "–"}
+                    </td>
                     <td className="px-4 py-4">{statusLabels[reservation.status] ?? reservation.status}</td>
                     <td className="px-4 py-4">{reservation.specialRequest || "–"}</td>
                   </tr>

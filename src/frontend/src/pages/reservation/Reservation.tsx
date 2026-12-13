@@ -20,9 +20,10 @@ export default function Reservation() {
 
   return (
     // max-w-7xl: on a big PC screen the tables stay readable instead of stretching across 1900 px.
-    // On the iPad (about 1180 px wide) this changes nothing.
+    // Side by side only from xl (1280 px): below that the list would be too narrow for its buttons,
+    // so the form goes on top and the list gets the full width (e.g. an iPad, 1180 px).
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="grid items-start gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
         <NewReservationForm />
 
         {isLoading && <p>Indlæser reservationer...</p>}

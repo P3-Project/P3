@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { Reservation } from "../../features/Reservation/reservationApi";
 import { useUpdateReservation } from "../../features/Reservation/useReservations";
+import TimeSelect from "./TimeSelect";
 
 type EditReservationDialogProps = {
   reservation: Reservation;
@@ -88,7 +89,7 @@ export default function EditReservationDialog({ reservation, onClose }: EditRese
             </label>
             <label className={labelClass}>
               Tidspunkt
-              <input name="resTime" type="time" step={900} value={form.resTime} onChange={handleChange} className={inputClass} />
+              <TimeSelect name="resTime" disabled={locked} value={form.resTime} onChange={handleChange} className={inputClass} />
             </label>
           </div>
 

@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Reservation } from "../../features/Reservation/reservationApi";
+import { endTime } from "../../features/Reservation/timeSlots";
 import {
   useCancelReservation,
   useMarkArrived,
@@ -38,37 +39,38 @@ export default function UpcomingReservations({ reservations }: UpcomingReservati
     <section className="w-full rounded-xl border border-gray-200 bg-white p-6">
       <h2 className="text-xl font-semibold text-gray-900">Kommende reservationer</h2>
       <p className="mt-2 text-sm text-gray-500">{formattedDate}</p>
-
-      <table className="mt-6 w-full border-collapse text-left">
-        <thead className="bg-[#F8F4EE] text-gray-900">
-          <tr className="border-b border-gray-200">
-            {/* Fixed widths for the short columns; Navn and Ønsker share the rest.
-                w-px on the last column = "as narrow as the buttons allow". */}
-            <th className="w-20 px-4 py-4">Tid</th>
-            <th className="px-4 py-4">Navn</th>
-            <th className="w-20 px-4 py-4">Gæster</th>
-            <th className="w-20 px-4 py-4">Bord</th>
-            <th className="px-4 py-4">Ønsker</th>
-            <th className="w-px px-4 py-4">
-              <span className="sr-only">Handlinger</span>
-            </th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {reservations.length === 0 && (
-            <tr>
-              <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
-                Ingen kommende reservationer
-              </td>
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <thead className="bg-[#F8F4EE] text-gray-900">
+            <tr className="border-b border-gray-200">
+              {/* Fixed widths for the short columns; Navn and Ønsker share the rest.
+                  w-px on the last column = "as narrow as the buttons allow". */}
+              <th className="w-20 px-4 py-4">Tid</th>
+              <th className="px-4 py-4">Navn</th>
+              <th className="w-20 px-4 py-4">Gæster</th>
+              <th className="w-20 px-4 py-4">Bord</th>
+              <th className="px-4 py-4">Ønsker</th>
+              <th className="w-px px-4 py-4">
+                <span className="sr-only">Handlinger</span>
+              </th>
             </tr>
-          )}
+          </thead>
 
-          {reservations.map((reservation) => (
-            <ReservationRow key={reservation.reservationId} reservation={reservation} />
-          ))}
-        </tbody>
-      </table>
+          <tbody>
+            {reservations.length === 0 && (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                  Ingen kommende reservationer
+                </td>
+              </tr>
+            )}
+
+            {reservations.map((reservation) => (
+              <ReservationRow key={reservation.reservationId} reservation={reservation} />
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {/* Counted from the list in the browser */}
       <div className="border-t border-gray-200 px-4 py-5 text-sm text-gray-500">
@@ -105,7 +107,10 @@ function ReservationRow({ reservation }: { reservation: Reservation }) {
   return (
     <>
       <tr className="border-b border-gray-200 align-top hover:bg-gray-50">
-        <td className="px-4 py-5 font-medium tabular-nums">{reservation.resTime.slice(0, 5)}</td>
+        {/* Start and end, e.g. "18:45–20:45". A reservation lasts 2 hours (DEFAULT_DURATION in ReservationService). */}
+        <td className="px-4 py-5 font-medium whitespace-nowrap tabular-nums">
+          {reservation.resTime.slice(0, 5)}–{endTime(reservation.resTime, reservation.duration ?? 120)}
+        </td>
 
         <td className="px-4 py-5">
           {reservation.customerName}
@@ -162,8 +167,7 @@ function ReservationRow({ reservation }: { reservation: Reservation }) {
 
               {/* Edit, no-show and cancel only make sense before the guests have arrived.
                   Editing is used often, so it gets its own button. No-show and cancel are rarer and
-                  can't be undone, so they sit one tap further away in the "..." menu. This also keeps
-                  the row narrow enough for the iPad. */}
+                  can't be undone, so they sit one tap further away in the "..." menu. */}
               {isBooked && (
                 <>
                   <Button
@@ -184,12 +188,12 @@ function ReservationRow({ reservation }: { reservation: Reservation }) {
                     >
                       <Ellipsis />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem className="h-11" onClick={() => noShow.mutate(id)}>
+                    <DropdownMenuContent align="end" className="w-auto">
+                      <DropdownMenuItem className="h-11 whitespace-nowrap" onClick={() => noShow.mutate(id)}>
                         <UserX />
                         Udeblevet
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="h-11" variant="destructive" onClick={() => setConfirmCancel(true)}>
+                      <DropdownMenuItem className="h-11 whitespace-nowrap" variant="destructive" onClick={() => setConfirmCancel(true)}>
                         <Trash2 />
                         Annullér reservation
                       </DropdownMenuItem>
