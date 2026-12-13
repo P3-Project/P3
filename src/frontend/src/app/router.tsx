@@ -1,73 +1,45 @@
 import { createBrowserRouter, Navigate } from "react-router";
 
-import { CustomerLayout } from "@/components/layout/CustomerLayout";
 import { StaffLayout } from "@/components/layout/StaffLayout";
 
-import OrderHistory from "@/pages/waiter/OrderHistory";
-
+import LogInPage from "@/pages/admin/LogIn";
 import TablesPage from "@/pages/waiter/TablesPage";
 import TableOrderPage from "@/pages/waiter/TableOrderPage";
-
-import Frontpage from "@/pages/customer/Frontpage";
-import Menupage from "@/pages/customer/Menupage";
-//import TableOverview from "@/pages/waiter/TableOverview";
-//import NewOrder from "@/pages/waiter/MewOrder";
-//import Order from "@/pages/waiter/Order";
+import OrderHistory from "@/pages/waiter/OrderHistory";
+import Reservation from "@/pages/reservation/Reservation";
+import OverviewScreen from "@/pages/kitchen/OverviewScreen";
 import PizzaScreen from "@/pages/kitchen/PizzaScreen";
 import GrillScreen from "@/pages/kitchen/GrillScreen";
-import OverviewScreen from "@/pages/kitchen/OverviewScreen";
-import Reservation from "@/pages/reservation/Reservation";
-//import MenuEdit from "@/pages/admin/MenuEdit";
-import LogInPage from "@/pages/admin/LogIn";
 import NotFound from "@/pages/NotFound";
 
+// The system is staff-only (decided after the second interview with PPSH):
+// there is no customer site, so the app opens on the login page.
 export const router = createBrowserRouter([
-    {
-        // Customer site: public, mobile-friendly
-        path: "/",
-        element: <CustomerLayout />,
-        children: [
-            { index: true, element: <Frontpage /> }, // "/"
-            { path: "menu", element: <Menupage /> }, // "/menu"
-            { path: "login", element: <LogInPage /> }, // "/login"
-        ]
-    },
+    { path: "/", element: <LogInPage /> },                  // "/" = login
+    { path: "/login", element: <Navigate to="/" replace /> }, // old links and bookmarks still work
+
     {
         // Waiter: tablet
         path: "/waiter",
         element: <StaffLayout title="Tjener" />,
         children: [
-            { index: true, element: <TablesPage />, handle: { fullBleed: true } },               // "/waiter"   
-            { path: "history", element: <OrderHistory /> },                                      // "/waiter/history"
-            { path: ":tableNumber", element: <TableOrderPage />, handle: { fullBleed: true } },  // "/waiter/5"
-            { path: "reservations", element: <Reservation /> },                               // "/waiter/reservations"
+            { index: true, element: <TablesPage />, handle: { fullBleed: true } },              // "/waiter"
+            { path: "reservations", element: <Reservation /> },                                 // "/waiter/reservations"
+            { path: "history", element: <OrderHistory /> },                                     // "/waiter/history"
+            { path: ":tableNumber", element: <TableOrderPage />, handle: { fullBleed: true } }, // "/waiter/5"
         ],
     },
     {
+        // Kitchen: tablet
         path: "/kitchen",
         element: <StaffLayout title="Køkken" />,
         children: [
-            {index: true, element: <Navigate to="overview" replace />},
-            {path: "overview", element: <OverviewScreen />},
-            {path: "pizza", element: <PizzaScreen />},
-            {path: "grill", element: <GrillScreen />}
-        ]
+            { index: true, element: <Navigate to="overview" replace /> },
+            { path: "overview", element: <OverviewScreen /> },
+            { path: "pizza", element: <PizzaScreen /> },
+            { path: "grill", element: <GrillScreen /> },
+        ],
     },
-    {
-        path: "/waiter/reservations",
-        element: <StaffLayout title="Reservation" />,
-        children: [
-            {index: true, element: <Reservation/>, handle: { fullBleed: true }},
-        ]
-    },
-    {
-        // Owner/admin
-        //path: "/admin",
-        //element: <StaffLayout title="Admin"/>,
-        //children: [
-        //    { index: true, element: <Reservations /> },
-        //    { path: "menu", element: <MenuEdit /> },
-        //],
-    },
+
     { path: "*", element: <NotFound /> },
 ]);
