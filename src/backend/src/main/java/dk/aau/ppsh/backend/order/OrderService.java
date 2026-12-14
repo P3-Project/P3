@@ -105,6 +105,9 @@ public class OrderService {
     public OrderDto addItem(Integer orderId, AddItemRequest req) {
         RestaurantOrder order = findOpen(orderId);
         MenuItem dish = menu.findById(req.itemId()).orElseThrow(() -> notFound("Retten findes ikke"));
+        if (Boolean.TRUE.equals(dish.getArchived())) {
+            throw conflict(dish.getName() + " er fjernet fra menuen");
+        }
         if (Boolean.TRUE.equals(dish.getOutOfStock())) {
             throw conflict(dish.getName() + " er udsolgt");
         }
@@ -115,7 +118,9 @@ public class OrderService {
         OrderItem existing = order.getItems().stream()
                 .filter(i -> !i.isSent()
                         && i.getMenuItem().getItemId().equals(dish.getItemId())
-                        && Objects.equals(i.getNote(), note))
+                        && Objects.equals(i.getNote(), note)
+                        // not if the price changed in between: each line keeps itw own price
+                        && Objects.equals(i.getUnitPrice(), dish.getPrice()))
                 .findFirst().orElse(null);
         if (existing != null) {
             existing.setQuantity(existing.getQuantity() + req.quantity());
@@ -259,7 +264,7 @@ public class OrderService {
        i.getOrderItemId(),
        i.getMenuItem().getItemId(),
        i.getMenuItem().getName(),
-       i.getMenuItem().getPrice(),
+       i.getUnitPrice(), // the price when it was ordered, not today's menu price
        i.getQuantity(),
        i.getNote(),
        i.getSentAt(),

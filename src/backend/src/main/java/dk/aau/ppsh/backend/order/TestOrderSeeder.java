@@ -55,7 +55,7 @@ public class TestOrderSeeder implements CommandLineRunner{
             .orElseGet(() -> orderService.create(new CreateOrderRequest(tableNumber, WAITER_ID)).orderId());
 
         for (Line line : lines) {
-            menu.findByDishNumber(line.dishNumber()).ifPresentOrElse(
+            menu.findFirstByDishNumberAndArchivedFalse(line.dishNumber()).ifPresentOrElse(
                 dish -> orderService.addItem(orderId, new AddItemRequest(dish.getItemId(), line.quantity(), line.note())),
                 () -> System.out.println("TestOrderSeeder: no dish with number " + line.dishNumber()));
         }

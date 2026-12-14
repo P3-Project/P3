@@ -190,7 +190,7 @@ class OrderVoidAndKitchenIntegrationTest {
     // ---------- Hjælpere ----------
 
     private MenuItem dish(String dishNumber) {
-        return menu.findByDishNumber(dishNumber)
+        return menu.findFirstByDishNumberAndArchivedFalse(dishNumber)
                 .orElseThrow(() -> new IllegalStateException("Retten med nummer " + dishNumber + " findes ikke i menuen"));
     }
 

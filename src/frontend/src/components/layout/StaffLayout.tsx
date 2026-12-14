@@ -1,17 +1,25 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useMatches } from "react-router";
-import { CalendarDays, ChefHat, Flame, History, LayoutGrid, LogOut, Pizza, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { Link, NavLink, Outlet, useMatches, useNavigate } from "react-router";
+import {
+    BookOpen, CalendarDays, ChartColumn, ChefHat, Flame, History, 
+    LayoutGrid, LogOut, Pizza, Store, Users, UtensilsCrossed,
+    type LucideIcon,
+} from "lucide-react";
 
-// The two staff areas. Reservations belong to the waiters, so there is no separate section for them.
-type SectionName = "Tjener" | "Køkken";
+import { logOut, useSession, type Role } from "@/lib/session";
+
+// The staff areas. Reservations belong to the waiters, so there is no separate section for them.
+export type SectionName = "Tjener" | "Køkken" | "Leder";
 
 type Page = { to: string; label: string; icon: LucideIcon; end?: boolean };
 
 // One place for every staff page. The header is built from this list.
-const sections: Record<SectionName, { base: string; icon: LucideIcon; pages: Page[] }> = {
+// roles: who sees the section in the switch (Table 7.2: the manager has the waiter's access too)
+const sections: Record<SectionName, { base: string; icon: LucideIcon; roles: Role[]; pages: Page[] }> = {
     Tjener: {
         base: "/waiter",
         icon: UtensilsCrossed,
+        roles: ["WAITER", "MANAGER"],
         pages: [
             // end: only active on exactly /waiter, not on /waiter/5 or /waiter/history
             { to: "/waiter", label: "Borde", icon: LayoutGrid, end: true },
@@ -22,15 +30,26 @@ const sections: Record<SectionName, { base: string; icon: LucideIcon; pages: Pag
     Køkken: {
         base: "/kitchen",
         icon: ChefHat,
+        roles: ["KITCHEN", "MANAGER"],
         pages: [
             { to: "/kitchen/overview", label: "Alle stationer", icon: ChefHat },
             { to: "/kitchen/pizza", label: "Pizza", icon: Pizza },
             { to: "/kitchen/grill", label: "Grill", icon: Flame },
         ],
     },
+    Leder: {
+        base: "/manager",
+        icon: Store,
+        roles: ["MANAGER"],
+        pages: [
+            { to: "/manager/statistics", label: "Statistik", icon: ChartColumn },
+            { to: "/manager/menu", label: "Menukort", icon: BookOpen },
+            { to: "/manager/staff", label: "Personale", icon: Users },
+        ],
+    },
 };
 
-const sectionOrder: SectionName[] = ["Tjener", "Køkken"];
+const sectionOrder: SectionName[] = ["Tjener", "Køkken", "Leder"];
 
 type RouteHandle = { fullBleed?: boolean } | undefined;
 
@@ -40,6 +59,16 @@ type RouteHandle = { fullBleed?: boolean } | undefined;
 // Everything is at least 40-44 px tall, so it is easy to tap on an iPad.
 export function StaffLayout({ title }: { title: SectionName }) {
     const fullBleed = useMatches().some((match) => (match.handle as RouteHandle)?.fullBleed);
+    const navigate = useNavigate();
+    const staff = useSession();
+
+    // Only the areas this person may use. A waiter sees no switch at all (just one area).
+    const mySections = sectionOrder.filter((name) => staff && sections[name].roles.includes(staff.role));
+
+    function handleLogOut() {
+        logOut(); // forget who was logged in on this device
+        navigate("/");
+    }
 
     return (
         <div className="flex h-svh flex-col">
@@ -50,9 +79,10 @@ export function StaffLayout({ title }: { title: SectionName }) {
                         PPSH
                     </Link>
 
-                    {/* 1. Section switch */}
+                    {/* 1. Section switch, only when there is more than one area to choose from */}
+                    {mySections.length > 1 && (
                     <div className="flex rounded-xl bg-muted p-1" role="group" aria-label="Skift område">
-                        {sectionOrder.map((name) => {
+                        {mySections.map((name) => {
                             const section = sections[name];
                             const Icon = section.icon;
                             const isCurrent = name === title;
@@ -73,6 +103,7 @@ export function StaffLayout({ title }: { title: SectionName }) {
                             );
                         })}
                     </div>
+                    )}
 
                     {/* 2. Pages in the current section. self-stretch: the underline sits on the header's bottom edge */}
                     <div className="flex self-stretch">
@@ -100,17 +131,21 @@ export function StaffLayout({ title }: { title: SectionName }) {
                         })}
                     </div>
 
-                    {/* Right side: the time, and log out (back to the login page) */}
+                    {/* Right side: the time, who is logged in, and log out */}
                     <div className="ml-auto flex items-center gap-2">
                         <Clock />
-                        <Link
-                            to="/"
+                        {staff && (
+                            <span className="hidden px-2 text-sm whitespace-nowrap text-muted-foreground xl:inline">{staff.name}</span>
+                        )}
+                        <button
+                            type="button"
+                            onClick={handleLogOut}
                             aria-label="Log ud"
                             className="flex h-11 items-center gap-2 rounded-lg px-3 text-sm whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground"
                         >
                             <LogOut className="size-4" />
                             <span className="hidden lg:inline">Log ud</span>
-                        </Link>
+                        </button>
                     </div>
                 </nav>
             </header>

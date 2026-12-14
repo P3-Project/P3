@@ -23,6 +23,11 @@ public class OrderItem {
     private Integer quantity;
     private String note;
 
+    // The price when the dish was ordered. The manager can change the menu price later,
+    // and that must not change old bills or the statistics.
+    @Column(name = "unit_price")
+    private Integer unitPrice;
+
     @Column(name = "sent_at")
     private Instant sentAt;
 
@@ -39,9 +44,12 @@ public class OrderItem {
     public OrderItem(RestaurantOrder restaurantOrder, MenuItem menuItem, Integer quantity, String note) {
         this.restaurantOrder = restaurantOrder;
         this.menuItem = menuItem;
+        this.unitPrice = menuItem.getPrice(); // copied now, so a later price change doesn't affect it
         this.quantity = quantity;
         this.note = note;
     }
+
+    public Integer getUnitPrice() { return unitPrice; }
 
     public boolean isSent() { return sentAt != null; }
 
