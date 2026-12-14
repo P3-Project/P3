@@ -5,14 +5,15 @@
 --   counter   the tables by the till
 --   terrace   outside, on the terrace
 --   entrance  outside, by the entrance
--- pos_x and pos_y are grid squares, not pixels or metres. They only compare
--- within the same area: a table in the main room and one on the terrace are
--- never neighbours, whatever their coordinates say.
+-- pos_x and pos_y are grid squares, not pixels or metres, and they are decimal
+-- because tables are placed freely rather than on whole squares. They only
+-- compare within the same area: a table in the main room and one on the terrace
+-- are never neighbours, whatever their coordinates say.
 
 ALTER TABLE restaurant_table
     ADD COLUMN area  VARCHAR(16) NOT NULL DEFAULT 'main',
-    ADD COLUMN pos_x INTEGER,
-    ADD COLUMN pos_y INTEGER;
+    ADD COLUMN pos_x NUMERIC(6,2),
+    ADD COLUMN pos_y NUMERIC(6,2);
 
 ALTER TABLE restaurant_table
     ADD CONSTRAINT restaurant_table_area_check

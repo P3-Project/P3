@@ -105,6 +105,17 @@ public ReservationDto create(ReservationRequest req) {
 public ReservationDto change(int id, ReservationRequest req) {
 
 Reservation current = find(id);
+// Once the guests have a table, the table was checked for this time and this number of guests.
+// Changing the date, time or guests now could double-book the table or give a group too few seats,
+// so only the name, phone and special request may change. (To move it: cancel and book again.)
+boolean hasTables = !reservationTables.findTableNumbers(id).isEmpty();
+boolean slotChanged = !req.resDate().equals(current.getResDate())
+        || !req.resTime().equals(current.getResTime())
+        || !req.numberOfGuests().equals(current.getNumberOfGuests());
+if (hasTables && slotChanged) {
+    throw new ResponseStatusException(HttpStatus.CONFLICT,
+            "Reservationen har allerede et bord, så dato, tid og antal gæster kan ikke ændres");
+}
 int changed = reservations.updateBooked(id, req.customerName(), req.customerPhone(), req.resDate(), req.resTime(), current.getDuration(), req.numberOfGuests(), req.specialRequest());
 
 if (changed == 0) {
@@ -130,7 +141,7 @@ if (!"booked".equals(r.getStatus())) {
              "Kun bookede reservationer kan få et bord (status er " + r.getStatus() + ")");
 }
 if (tableNumbers == null || tableNumbers.isEmpty()) {
-    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vælg mindt ét bord");
+    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vælg mindst ét bord");
 }
 // guests = 1, because the seats are checked for all the chosen tables together  below
 List<RestaurantTable> free = tables.findAvailableTables(

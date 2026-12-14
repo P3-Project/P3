@@ -12,54 +12,54 @@ TRUNCATE order_item, customer_order, reservation_table, reservation,
 
 
 -- ---------- Tables ----------
--- The real tables at PPSH, placed from the floor plan drawn by the group.
--- pos_x and pos_y are grid squares on that area's plan. They only compare
--- within one area: a table in the main room and one on the terrace are never
--- neighbours, whatever their coordinates say.
+-- The real tables at PPSH, placed in the floor plan tool by the group.
+-- pos_x and pos_y are grid squares on that area's plan, and are decimal
+-- because tables are positioned freely rather than on whole squares. They
+-- only compare within one area.
 
 -- Main room: 21 tables, 86 seats
 INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
-    (1, 4, 'main', 7, 19),
+    (1, 4, 'main', 9, 19),
     (2, 4, 'main', 2, 19),
-    (3, 4, 'main', 2, 13),
+    (3, 4, 'main', 2.49, 12.79),
     (4, 6, 'main', 2, 8),
-    (5, 4, 'main', 8, 8),
-    (6, 4, 'main', 8, 13),
-    (10, 6, 'main', 2, 1),
+    (5, 4, 'main', 8, 13),
+    (6, 4, 'main', 7.98, 8.48),
+    (10, 6, 'main', 1, 1),
     (11, 4, 'main', 9, 1),
-    (12, 4, 'main', 16, 1),
-    (13, 4, 'main', 28, 1),
+    (12, 4, 'main', 15.69, 1.01),
+    (13, 4, 'main', 27.76, 0.79),
     (14, 4, 'main', 32, 4),
     (15, 4, 'main', 32, 9),
     (16, 4, 'main', 32, 14),
     (17, 4, 'main', 32, 19),
-    (18, 4, 'main', 27, 19),
-    (19, 6, 'main', 26, 12),
-    (20, 4, 'main', 26, 7),
+    (18, 4, 'main', 26.69, 18.97),
+    (19, 6, 'main', 26.11, 11.65),
+    (20, 4, 'main', 26.56, 6.35),
     (21, 2, 'main', 22, 8),
     (22, 2, 'main', 22, 13),
-    (23, 4, 'main', 14, 8),
-    (24, 4, 'main', 14, 13);
+    (23, 4, 'main', 14, 13),
+    (24, 4, 'main', 14, 8);
 
 -- By the till: 4 tables, 14 seats
 INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
     (101, 4, 'counter', 2, 5),
     (102, 4, 'counter', 2, 1),
-    (103, 4, 'counter', 14, 5),
-    (104, 2, 'counter', 15, 2);
+    (103, 4, 'counter', 15.76, 5.08),
+    (104, 2, 'counter', 16.18, 1.83);
 
 -- Terrace: 10 tables, 32 seats
 INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
-    (25, 2, 'terrace', 27, 2),
+    (25, 2, 'terrace', 26.87, 3.43),
     (26, 2, 'terrace', 27, 10),
-    (27, 4, 'terrace', 14, 1),
+    (27, 4, 'terrace', 13.89, 3.31),
     (28, 2, 'terrace', 17, 11),
     (29, 4, 'terrace', 12, 10),
     (30, 4, 'terrace', 7, 10),
     (31, 6, 'terrace', 1, 9),
-    (32, 2, 'terrace', 9, 1),
-    (33, 2, 'terrace', 4, 1),
-    (35, 4, 'terrace', 22, 1);
+    (32, 2, 'terrace', 8.31, 3.31),
+    (33, 2, 'terrace', 3.56, 3.35),
+    (35, 4, 'terrace', 21.98, 3.63);
 
 -- By the entrance: 3 tables, 12 seats
 INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES

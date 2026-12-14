@@ -1,32 +1,19 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+
 import {
   AREA_LABELS,
-  AREA_ORDER,
-  getOccupiedTables,
-  getTables,
-  type RestaurantTable,
-} from "./tablesApi";
-
-// The footprint a table occupies on the plan. Same rule as the floor plan
-// tool, so the positions match the drawing.
-function span(seats: number) {
-  if (seats <= 2) return 2;
-  if (seats <= 4) return 3;
-  return 4;
-}
-
-// What we actually draw. A two-seater at its true footprint comes out around
-// 22px wide in a narrow column, which is too small to hit reliably, so the
-// range is squeezed: a small table grows, a big one stays put. Each tile is
-// centred on its footprint, so nothing moves. Measured against the real
-// layout, the closest pair (103 and 104 by the till) still clears by 0.3 of
-// a square, so these numbers cannot be raised much further.
-function tileSize(seats: number) {
-  if (seats <= 2) return 3;
-  if (seats <= 4) return 3.4;
-  return 4;
-}
+  FEATURES,
+  areasOf,
+  cropBox,
+  isVertical,
+  tileBox,
+  useBoxSize,
+} from "@/features/tables/floorPlan";
+import { useTables, type RestaurantTable } from "@/features/tables/useTables";
+import PlanFeatures from "@/features/tables/PlanFeatures";
+import TableShape from "@/features/tables/TableShape";
+import { getOccupiedTables } from "./tablesApi";
 
 type Props = {
   date: string;              // "yyyy-mm-dd"
@@ -34,31 +21,18 @@ type Props = {
   guests: number;
   value: number[];           // table numbers the waiter has picked
   onChange: (tables: number[]) => void;
+  // Off when the surrounding screen already counts the seats, so the waiter is
+  // not told the same thing twice.
+  showSummary?: boolean;
 };
 
-export default function TableMap({ date, time, guests, value, onChange }: Props) {
+export default function TableMap({ date, time, guests, value, onChange, showSummary = true }: Props) {
   const [area, setArea] = useState("main");
 
-  // The plan is scaled to whatever width it gets, so it never scrolls sideways.
-  // We measure the outer box and size the inner one, which cannot feed back.
-  //
-  // This has to be a callback ref, not an effect on a ref object: while the
-  // tables are loading the component returns early, so the box is not in the
-  // DOM yet and an effect with [] deps would attach to nothing and never run
-  // again. A callback ref fires whenever the node appears or goes away.
-  const [boxWidth, setBoxWidth] = useState(0);
-  const observer = useRef<ResizeObserver | null>(null);
-  const boxRef = useCallback((node: HTMLDivElement | null) => {
-    observer.current?.disconnect();
-    observer.current = null;
-    if (!node) return;
-    setBoxWidth(node.getBoundingClientRect().width);   // first paint, no wait
-    const ro = new ResizeObserver(([entry]) => setBoxWidth(entry.contentRect.width));
-    ro.observe(node);
-    observer.current = ro;
-  }, []);
+  // The plan scales to whatever width it gets, so it never scrolls sideways.
+  const { ref: boxRef, width: boxWidth } = useBoxSize();
 
-  const tablesQuery = useQuery({ queryKey: ["tables"], queryFn: getTables });
+  const tablesQuery = useTables();
   const occupiedQuery = useQuery({
     queryKey: ["tables", "occupied", date, time],
     queryFn: () => getOccupiedTables(date, time),
@@ -71,27 +45,16 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
     [occupiedQuery.data],
   );
 
-  const areas = useMemo(() => {
-    const present = new Set(tables.map((t) => t.area));
-    return AREA_ORDER.filter((a) => present.has(a));
-  }, [tables]);
+  const areas = useMemo(() => areasOf(tables), [tables]);
 
   const here = tables.filter((t) => t.area === area);
   const placed = here.filter((t) => t.posX != null && t.posY != null);
   const unplaced = here.filter((t) => t.posX == null || t.posY == null);
 
-  // Crop to the tables actually in this area, with one square of margin, so a
-  // small room is not drawn inside a mostly empty grid.
-  const box = useMemo(() => {
-    if (placed.length === 0) return { x: 0, y: 0, cols: 8, rows: 6 };
-    const xs = placed.map((t) => t.posX ?? 0);
-    const ys = placed.map((t) => t.posY ?? 0);
-    const right = Math.max(...placed.map((t) => (t.posX ?? 0) + span(t.seats)));
-    const bottom = Math.max(...placed.map((t) => (t.posY ?? 0) + span(t.seats)));
-    const x = Math.min(...xs) - 1;
-    const y = Math.min(...ys) - 1;
-    return { x, y, cols: right - x + 1, rows: bottom - y + 1 };
-  }, [placed]);
+  const box = useMemo(
+    () => cropBox(placed, FEATURES.filter((f) => f.area === area)),
+    [placed, area],
+  );
 
   // Fractional on purpose. Rounding up or holding a minimum makes the plan
   // wider than its column, and a flex child will not shrink below its own
@@ -130,24 +93,20 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
   function tile(t: RestaurantTable) {
     const taken = occupied.has(t.tableNumber);
     const picked = value.includes(t.tableNumber);
-    const foot = span(t.seats);
-    const size = tileSize(t.seats) * cell - 3;
+    const { size, left, top } = tileBox(t, box, cell);
 
     // State is never carried by colour alone: a taken table is hatched and says
-    // so in its label, a picked one carries a check mark and a ring.
-    const look = taken
-      ? "border-gray-300 text-gray-500"
+    // so in its label, a picked one carries a check mark.
+    const surface = taken
+      ? "fill-[#F3F4F6] stroke-[#D1D5DB]"
       : picked
-        ? "border-[#3F4D1C] bg-[#5A6B2A] text-white shadow-md ring-2 ring-[#5A6B2A]/25"
-        : "border-gray-300/90 bg-white text-gray-900 shadow-sm " +
-          "hover:-translate-y-0.5 hover:border-[#5A6B2A] hover:shadow-md";
-
-    const hatch = taken
-      ? {
-          backgroundImage:
-            "repeating-linear-gradient(45deg,#E5E7EB 0 5px,#F3F4F6 5px 10px)",
-        }
-      : undefined;
+        ? "fill-[#5A6B2A] stroke-[#3F4D1C]"
+        : "fill-white stroke-gray-300";
+    const chair = taken
+      ? "fill-gray-300"
+      : picked
+        ? "fill-[#5A6B2A]/40"
+        : "fill-gray-300";
 
     return (
       <button
@@ -161,27 +120,38 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
           (taken ? "optaget" : picked ? "valgt" : "ledig")
         }
         className={
-          "absolute flex flex-col items-center justify-center rounded-lg border " +
-          "font-semibold leading-none transition-shadow " +
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 " +
-          "focus-visible:ring-[#5A6B2A] " +
-          (taken ? "cursor-not-allowed " : "cursor-pointer ") +
-          look
+          "@container absolute transition-all duration-150 " +
+          "focus:outline-none focus-visible:rounded-xl focus-visible:ring-2 " +
+          "focus-visible:ring-offset-1 focus-visible:ring-[#5A6B2A] " +
+          (taken ? "cursor-not-allowed " : "cursor-pointer hover:-translate-y-0.5")
         }
-        style={{
-          // Centred on the footprint, so a bigger tile grows outwards evenly.
-          left: ((t.posX ?? 0) - box.x + foot / 2) * cell - size / 2,
-          top: ((t.posY ?? 0) - box.y + foot / 2) * cell - size / 2,
-          width: size,
-          height: size,
-          fontSize: Math.max(11, Math.min(16, cell * 0.72)),
-          touchAction: "manipulation",
-          ...hatch,
-        }}
+        style={{ left, top, width: size, height: size, touchAction: "manipulation" }}
       >
-        <span>{t.tableNumber}</span>
-        <span className="mt-0.5 text-[0.65em] font-normal opacity-70">
-          {picked ? "✓" : taken ? "optaget" : `${t.seats}p`}
+        <TableShape
+          seats={t.seats}
+          vertical={isVertical(t.tableNumber, t.seats)}
+          surface={surface}
+          chair={chair}
+        />
+        <span className="absolute inset-0 flex flex-col items-center justify-center">
+          <span
+            className={
+              "font-semibold leading-none text-[clamp(0.7rem,26cqmin,1.1rem)] " +
+              (picked ? "text-white" : taken ? "text-gray-500" : "text-gray-900")
+            }
+          >
+            {t.tableNumber}
+          </span>
+          {(picked || taken) && (
+            <span
+              className={
+                "mt-0.5 text-[clamp(0.5rem,16cqmin,0.75rem)] leading-none " +
+                (picked ? "text-white/80" : "text-gray-500")
+              }
+            >
+              {picked ? "✓" : "optaget"}
+            </span>
+          )}
         </span>
       </button>
     );
@@ -216,10 +186,10 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
         })}
       </div>
 
-      <div
-        ref={boxRef}
-        className="w-full min-w-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-[#FBF8F4] p-3 sm:p-4"
-      >
+      <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-[#FBF8F4] p-3 sm:p-4">
+        {/* The measured box carries no padding or border of its own, so what
+            it reports is exactly the room the plan has to draw in. */}
+        <div ref={boxRef} className="w-full min-w-0">
         <div
           className="relative mx-auto"
           style={{
@@ -232,7 +202,9 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
             backgroundPosition: `${cell / 2}px ${cell / 2}px`,
           }}
         >
+          <PlanFeatures area={area} box={box} cell={cell} />
           {cell > 0 && placed.map(tile)}
+        </div>
         </div>
       </div>
 
@@ -276,7 +248,8 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
       )}
 
       {/* role="status" so a screen reader hears the running total change. */}
-      <p
+      {showSummary && (
+        <p
         role="status"
         className={
           "rounded-xl px-4 py-3 text-sm " +
@@ -302,6 +275,7 @@ export default function TableMap({ date, time, guests, value, onChange }: Props)
           </>
         )}
       </p>
+      )}
     </div>
   );
 }
