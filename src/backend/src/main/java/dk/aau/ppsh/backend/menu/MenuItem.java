@@ -1,6 +1,12 @@
 package dk.aau.ppsh.backend.menu;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.util.Set;
 
 @Entity
 @Table(name = "menu_item")
@@ -33,8 +39,24 @@ public class MenuItem {
         this.dishDescription = description;
         this.category = category;
         this.outOfStock = false;
-        this.station = Boolean.TRUE.equals(charcoalGrill) ? "GRILL" : "PIZZA";
+        this.station = stationFor(category, charcoalGrill);
+
     }
+
+    private static final Set<String> GRILL_CATEGORIES = Set.of(
+    "Grill og steak specialiteter", "Burgere", "Durum", "Kebab-specialiteter", "Hjemmelavet pita", "Bagt kartoffel med fyld", "Snackkurv");
+
+
+    static String stationFor(String category, Boolean charcoalGrill) {
+
+
+    if (Boolean.TRUE.equals(charcoalGrill) || GRILL_CATEGORIES.contains(category)) {
+        return "GRILL";
+    }
+        return "PIZZA";
+
+    }
+
 
     public Integer getItemId() {
         return itemId;
