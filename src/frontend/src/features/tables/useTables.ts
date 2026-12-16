@@ -3,6 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 export type RestaurantTable = {
     tableNumber: number;
     seats: number;
+    // Where the table stands, filled in by migration V6. 'area' keeps the rooms
+    // apart; posX and posY are grid squares on that room's floor plan. They only
+    // compare within one area: a table in the main room and one on the terrace
+    // are never neighbours, whatever their coordinates say.
+    area: string;
+    posX: number | null;
+    posY: number | null;
 };
 
 export function useTables(){
