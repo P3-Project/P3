@@ -63,4 +63,6 @@ public class RestaurantOrder {
 
     public void close() { this.closedAt = Instant.now(); }
     public void cancel() { this.cancelledAt = Instant.now(); }
+    // Undo close() / cancel(): the order is open again. Its dishes stay as they were.
+    public void reopen() { this.closedAt = null; this.cancelledAt = null; }
 }

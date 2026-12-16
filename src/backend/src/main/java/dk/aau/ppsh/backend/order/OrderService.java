@@ -168,6 +168,20 @@ public class OrderService {
         return toDto(order);
     }
 
+    // Undo "close" or "cancel" (from the order history). Only possible while the
+    // table has no other open order, since a table can only have one.
+    public OrderDto reopen(Integer orderId) {
+        RestaurantOrder order = find(orderId);
+        if (order.isOpen())
+            throw conflict("Ordren er allerede åben");
+        Integer tableNumber = order.getRestaurantTable().getTableNumber();
+        if (orders.findByRestaurantTableTableNumberAndClosedAtIsNullAndCancelledAtIsNull(tableNumber).isPresent()) {
+            throw conflict("Bord " + tableNumber + " har allerede en åben ordre");
+        }
+        order.reopen();
+        return toDto(order);
+    }
+
     // ---------- Kitchen action ----------
 
     public void completeItem(Integer orderItemId) {
