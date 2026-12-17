@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { FreeTable, Reservation } from "../../features/Reservation/reservationApi";
 import { useFreeTables, useSeatGuests } from "../../features/Reservation/useReservations";
+import TableMap from "../../features/Reservation/TableMap";
+import { useTables } from "@/features/tables/useTables";
 
 type SeatGuestsDialogProps = {
   reservation: Reservation;
@@ -17,11 +19,12 @@ export default function SeatGuestsDialog({ reservation, onClose }: SeatGuestsDia
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>Placér {reservation.customerName}</DialogTitle>
           <DialogDescription>
-            {reservation.numberOfGuests} gæster kl. {reservation.resTime.slice(0, 5)}. Vælg et eller flere borde.
+            {reservation.numberOfGuests} gæster kl. {reservation.resTime.slice(0, 5)}. Tryk på et eller flere
+            borde på planen.
           </DialogDescription>
         </DialogHeader>
 
@@ -49,7 +52,12 @@ function TablePicker({ reservation, tables, onDone }: { reservation: Reservation
 
   const seat = useSeatGuests();
 
-  const chosenSeats = tables.filter((t) => chosen.includes(t.tableNumber)).reduce((sum, t) => sum + t.seats, 0);
+  // Count against every table, not only the free ones: the plan draws the whole
+  // room, so a chosen table must still be found if it is missing from the list.
+  const allTables = useTables();
+  const chosenSeats = (allTables.data ?? tables)
+    .filter((t) => chosen.includes(t.tableNumber))
+    .reduce((sum, t) => sum + t.seats, 0);
   const enoughSeats = chosenSeats >= guests; // the backend checks the same thing
 
   function toggle(tableNumber: number) {
@@ -68,24 +76,17 @@ function TablePicker({ reservation, tables, onDone }: { reservation: Reservation
 
   return (
     <>
-      {/* Big touch-friendly table buttons. Chosen = filled with the primary colour. */}
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-        {tables.map((table) => {
-          const isChosen = chosen.includes(table.tableNumber);
-          return (
-            <Button
-              key={table.tableNumber}
-              variant={isChosen ? "default" : "outline"}
-              aria-pressed={isChosen}
-              className="h-16 flex-col gap-0"
-              onClick={() => toggle(table.tableNumber)}
-            >
-              <span className="text-lg font-semibold">Bord {table.tableNumber}</span>
-              <span className="text-xs opacity-80">{table.seats} pladser</span>
-            </Button>
-          );
-        })}
-      </div>
+      {/* The same floor plan as the rest of the system, so the waiter picks a
+          table where it stands rather than from a list of numbers. Occupied
+          tables are drawn but cannot be chosen. */}
+      <TableMap
+        date={reservation.resDate}
+        time={reservation.resTime.slice(0, 5)}
+        guests={guests}
+        value={chosen}
+        onChange={setChosen}
+        showSummary={false}
+      />
 
       {/* Running count, so the waiter can see when a combination is big enough */}
       <p className={enoughSeats ? "text-green-700" : "text-muted-foreground"}>

@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { CalendarIcon } from "lucide-react";
-import { nearestSlot } from "../..//features/Reservation/timeSlots";
 import TimeSelect from "./TimeSelect";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createReservation, type Reservation } from "../../features/Reservation/reservationApi";
+import {
+  createReservation,
+  type NewReservation,
+  type Reservation,
+} from "../../features/Reservation/reservationApi";
+import SeatGuestsDialog from "./SeatGuestsDialog";
 
 // Today's date as "yyyy-mm-dd" in local time.
 // (toISOString() would use UTC and could give yesterday's date just after midnight.)
@@ -92,6 +96,8 @@ export default function NewReservationForm() {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<Reservation | null>(null);
+  // Set once a reservation is saved, which opens the seating step.
+  const [seating, setSeating] = useState<Reservation | null>(null);
 
   const queryClient = useQueryClient();
 
@@ -102,9 +108,12 @@ export default function NewReservationForm() {
       // Marks every query whose key starts with "reservations" as stale,
       // so the table on the right fetches the list again by itself.
       queryClient.invalidateQueries({ queryKey: ["reservations"] });
+      queryClient.invalidateQueries({ queryKey: ["tables"] });
       setForm(emptyForm());
       setError(null);
       setSaved(reservation);
+      // The details are in; now ask where the guests should sit.
+      setSeating(reservation);
     },
     onError: (err) => {
       setSaved(null);
@@ -136,7 +145,7 @@ export default function NewReservationForm() {
       customerName: form.customerName.trim(),
       customerPhone: form.customerPhone.trim() || null, // empty -> null
       resDate: form.resDate, // "2026-11-22" -> LocalDate
-      resTime: nearestSlot(), // "18:30"      -> LocalTime
+      resTime: form.resTime, // "18:30"      -> LocalTime
       numberOfGuests: Number(form.numberOfGuests), // "4"          -> 4
       specialRequest: form.specialRequest.trim() || null,
     });
@@ -219,7 +228,7 @@ export default function NewReservationForm() {
           </select>
         </label>
 
-        <label className={`$labelClass @lg:col-span-2`}>
+        <label className={`${labelClass} @lg:col-span-2`}>
           Bemærkninger (valgfrit)
           <textarea
             name="specialRequest"
@@ -250,6 +259,10 @@ export default function NewReservationForm() {
           {mutation.isPending ? "Gemmer..." : "Gem reservation"}
         </button>
       </form>
+
+      {seating && (
+        <SeatGuestsDialog reservation={seating} onClose={() => setSeating(null)} />
+      )}
     </section>
   );
 }
