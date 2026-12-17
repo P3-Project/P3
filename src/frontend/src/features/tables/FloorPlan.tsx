@@ -46,7 +46,7 @@ export default function FloorPlan({ area, seats, stateOf, onTableClick, frame, c
   const hatchId = useId(); // unique per plan, in case two plans are on the page
   const [focused, setFocused] = useState<number | null>(null); // keyboard focus ring
 
-  // Only tables that exist in the database are drawn. A number in floorPlan.ts that the
+  // Only tables that exist in the database are drawn. A number in tableLayout.ts that the
   // database doesn't know would otherwise be a table you can tap but never order on.
   const tables = area.tables.filter((t) => seats.has(t.tableNumber));
   const box = useMemo(() => centredIn(bounds(area, seats), frame), [area, seats, frame]);
@@ -115,7 +115,7 @@ function TableShape(props: {
   const style = look(state);
   const label = "label" in state ? state.label : state.kind === "chosen" ? "Valgt" : null;
 
-    // All tables are the same size, so all numbers are too. Three-digit numbers (101-104)
+  // All tables are the same size, so all numbers are too. Three-digit numbers (101-104)
   // are a little smaller, so they still fit inside the table.
   const numberSize = Math.min(width, height) * (tableNumber >= 100 ? 0.34 : 0.42);
   // The status line shrinks if it is long ("Ankommet"), so it never spills out of the table
@@ -149,6 +149,7 @@ function TableShape(props: {
     >
       <rect x={-hit.w / 2 - 0.1} y={-hit.h / 2 - 0.1} width={hit.w + 0.2} height={hit.h + 0.2} fill="transparent" />
 
+      {/* Chairs: chairs on the left/right sides stand upright, chairs on top/bottom lie flat */}
       {chairs.map((c, i) => {
         const w = c.along === "y" ? CHAIR.depth : c.length;
         const h = c.along === "y" ? c.length : CHAIR.depth;
@@ -189,10 +190,11 @@ function TableShape(props: {
       >
         {tableNumber}
       </text>
-      {/* Seats at a glance: a small badge on the table's corner, so nobody has to count chairs */}
-      {/* On sideways tables the top chair sits in the middle, so the badge moves a bit further out */}
+
+      {/* Seats at a glance: a small badge on the table's corner, so nobody has to count chairs.
+          On sideways tables the top chair sits in the middle, so the badge moves a bit further out */}
       <SeatBadge seats={seats} x={width / 2 - (orientation === "horizontal" ? 0.4 : 0.45)} y={-height / 2} muted={state.kind === "unavailable"} />
-      
+
       {label && (
         <text y={labelY} textAnchor="middle" dominantBaseline="central" fontSize={labelSize} fontWeight={600} fill={style.label}>
           {label}
@@ -232,7 +234,7 @@ function look(state: TableState) {
     case "seated":
       return { fill: "color-mix(in oklch, var(--primary) 14%, var(--card))", stroke: C.olive, strokeWidth: 0.06, chair: "color-mix(in oklch, var(--primary) 35%, transparent)", number: C.ink, label: C.olive };
     case "reserved":
-        return { fill: C.amberSoft, stroke: C.amber, strokeWidth: 0.07, chair: C.chair, number: C.ink, label: "oklch(0.5 0.12 65)" };
+      return { fill: C.amberSoft, stroke: C.amber, strokeWidth: 0.07, chair: C.chair, number: C.ink, label: "oklch(0.5 0.12 65)" };
     case "unavailable":
       return { fill: "var(--muted)", stroke: C.line, strokeWidth: 0.04, chair: C.line, number: C.muted, label: C.muted };
     default:
@@ -348,6 +350,7 @@ export function PlanLegend({ kinds }: { kinds: TableState["kind"][] }) {
   };
   return (
     <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+      {/* Explains the "👤 4" badge on each table */}
       <li className="flex items-center gap-2">
         <svg viewBox="-0.54 -0.3 1.08 0.6" className="h-5 w-9" aria-hidden>
           <SeatBadge seats={4} x={0} y={0} />
