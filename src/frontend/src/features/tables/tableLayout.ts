@@ -124,32 +124,39 @@ export const FLOOR_PLAN: Area[] = [
 
 // --- Table geometry ---
 // One place decides how big a table and its chairs are, so the plan and the hit areas agree.
+//
+// Every table is drawn the SAME size, whatever its number of seats. On an iPad a waiter taps
+// with a thumb, and a 2-seat table that is drawn smaller is harder to hit. The number of
+// seats is shown by the chairs around the table instead.
 
-export const CHAIR = { length: 0.62, depth: 0.26, gap: 0.12 }; // gap = space between table and chair
+export const TABLE = { long: 2.4, short: 2.0 };
+export const CHAIR = { length: 0.6, depth: 0.26, gap: 0.12 }; // gap = space between table and chair
 
-export function tableSize(seats: number, orientation: Orientation = "vertical") {
-  const perSide = Math.max(1, Math.ceil(seats / 2)); // chairs along each long side
-  const long = Math.max(1.5, perSide * 0.8 + 0.7); // grows with the number of chairs
-  const short = seats <= 2 ? 1.5 : 1.7;
-  return orientation === "vertical" ? { width: short, height: long } : { width: long, height: short };
+export function tableSize(_seats: number, orientation: Orientation = "vertical") {
+  return orientation === "vertical"
+    ? { width: TABLE.short, height: TABLE.long }
+    : { width: TABLE.long, height: TABLE.short };
 }
 
-// Centre points of the chairs, relative to the table's centre
+// Centre points of the chairs, relative to the table's centre, plus how long each chair is.
+// Chairs shrink a little when there are three on one side, so they never touch each other.
 export function chairPositions(seats: number, orientation: Orientation = "vertical") {
   const { width, height } = tableSize(seats, orientation);
   const perSide = Math.max(1, Math.ceil(seats / 2));
-  const chairs: { x: number; y: number; along: "x" | "y" }[] = [];
+  const sideLength = orientation === "vertical" ? height : width;
+  const length = Math.min(CHAIR.length, (sideLength / perSide) * 0.75);
+  const chairs: { x: number; y: number; along: "x" | "y"; length: number }[] = [];
   for (let side = 0; side < 2; side++) {
-    // The second side gets the leftover chair when the number of seats is odd
+    // The second side gets one chair less when the number of seats is odd
     const count = side === 0 ? perSide : seats - perSide;
     for (let i = 0; i < count; i++) {
       const t = (i + 1) / (count + 1) - 0.5; // spread evenly along the side
       if (orientation === "vertical") {
         const x = (side === 0 ? -1 : 1) * (width / 2 + CHAIR.gap + CHAIR.depth / 2);
-        chairs.push({ x, y: t * height, along: "y" });
+        chairs.push({ x, y: t * height, along: "y", length });
       } else {
         const y = (side === 0 ? -1 : 1) * (height / 2 + CHAIR.gap + CHAIR.depth / 2);
-        chairs.push({ x: t * width, y, along: "x" });
+        chairs.push({ x: t * width, y, along: "x", length });
       }
     }
   }

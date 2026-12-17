@@ -35,6 +35,7 @@ const C = {
   amber: "oklch(0.68 0.14 70)",
   amberSoft: "oklch(0.97 0.035 85)",
   wall: "oklch(0.36 0.02 40)",
+  chair: "oklch(0.76 0.02 60)", // darker than the border, so the chairs stand out from the floor
 };
 
 const PADDING = 0.7; // plan units around the outermost table or wall
@@ -114,11 +115,11 @@ function TableShape(props: {
   const style = look(state);
   const label = "label" in state ? state.label : state.kind === "chosen" ? "Valgt" : null;
 
-  // Number size follows the table's short side, so a 2-seat table and a 6-seat table
-  // both have a number that fills them nicely without touching the edges.
-  const numberSize = Math.min(width, height) * (tableNumber >= 100 ? 0.34 : 0.44);
-  // The status line shrinks if it is long ("Ankommet" on a small table), so it never spills out
-  const labelSize = label ? Math.min(0.3, (width * 0.78) / (label.length * 0.56)) : 0;
+    // All tables are the same size, so all numbers are too. Three-digit numbers (101-104)
+  // are a little smaller, so they still fit inside the table.
+  const numberSize = Math.min(width, height) * (tableNumber >= 100 ? 0.34 : 0.42);
+  // The status line shrinks if it is long ("Ankommet"), so it never spills out of the table
+  const labelSize = label ? Math.min(0.34, (width * 0.8) / (label.length * 0.56)) : 0;
   const numberY = label ? -labelSize * 0.75 : 0;
   const labelY = numberY + numberSize * 0.55 + labelSize * 0.75;
 
@@ -149,8 +150,8 @@ function TableShape(props: {
       <rect x={-hit.w / 2 - 0.1} y={-hit.h / 2 - 0.1} width={hit.w + 0.2} height={hit.h + 0.2} fill="transparent" />
 
       {chairs.map((c, i) => {
-        const w = c.along === "y" ? CHAIR.depth : CHAIR.length;
-        const h = c.along === "y" ? CHAIR.length : CHAIR.depth;
+        const w = c.along === "y" ? CHAIR.depth : c.length;
+        const h = c.along === "y" ? c.length : CHAIR.depth;
         return (
           <rect key={i} x={c.x - w / 2} y={c.y - h / 2} width={w} height={h} rx={0.08} fill={style.chair} />
         );
@@ -188,12 +189,36 @@ function TableShape(props: {
       >
         {tableNumber}
       </text>
-
+      {/* Seats at a glance: a small badge on the table's corner, so nobody has to count chairs */}
+      {/* On sideways tables the top chair sits in the middle, so the badge moves a bit further out */}
+      <SeatBadge seats={seats} x={width / 2 - (orientation === "horizontal" ? 0.4 : 0.45)} y={-height / 2} muted={state.kind === "unavailable"} />
+      
       {label && (
         <text y={labelY} textAnchor="middle" dominantBaseline="central" fontSize={labelSize} fontWeight={600} fill={style.label}>
           {label}
         </text>
       )}
+    </g>
+  );
+}
+
+// "👤 4" on the table's top-right corner. A person icon next to the number makes it read as
+// seats, so it is never mistaken for the table number, which is big and in the middle.
+// It keeps a white background on every table, so it is just as easy to read on a green one.
+function SeatBadge({ seats, x, y, muted }: { seats: number; x: number; y: number; muted?: boolean }) {
+  const w = 1.0, h = 0.52;
+  const ink = muted ? C.muted : C.ink;
+  return (
+    <g transform={`translate(${x} ${y})`} aria-hidden>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2} fill="var(--card)" stroke="oklch(0.8 0.015 60)" strokeWidth={0.035} />
+      {/* Person: head and shoulders */}
+      <g transform="translate(-0.22 0) scale(1.2)" fill={ink}>
+        <circle cx={0} cy={-0.065} r={0.06} />
+        <path d="M-0.12 0.13 a0.12 0.1 0 0 1 0.24 0 z" />
+      </g>
+      <text x={0.12} y={0.01} textAnchor="middle" dominantBaseline="central" fontSize={0.36} fontWeight={700} fill={ink}>
+        {seats}
+      </text>
     </g>
   );
 }
@@ -207,11 +232,11 @@ function look(state: TableState) {
     case "seated":
       return { fill: "color-mix(in oklch, var(--primary) 14%, var(--card))", stroke: C.olive, strokeWidth: 0.06, chair: "color-mix(in oklch, var(--primary) 35%, transparent)", number: C.ink, label: C.olive };
     case "reserved":
-      return { fill: C.amberSoft, stroke: C.amber, strokeWidth: 0.07, chair: C.line, number: C.ink, label: "oklch(0.5 0.12 65)" };
+        return { fill: C.amberSoft, stroke: C.amber, strokeWidth: 0.07, chair: C.chair, number: C.ink, label: "oklch(0.5 0.12 65)" };
     case "unavailable":
       return { fill: "var(--muted)", stroke: C.line, strokeWidth: 0.04, chair: C.line, number: C.muted, label: C.muted };
     default:
-      return { fill: C.floor, stroke: "oklch(0.82 0.015 60)", strokeWidth: 0.05, chair: C.line, number: C.ink, label: C.muted };
+      return { fill: C.floor, stroke: "oklch(0.82 0.015 60)", strokeWidth: 0.05, chair: C.chair, number: C.ink, label: C.muted };
   }
 }
 
@@ -323,6 +348,12 @@ export function PlanLegend({ kinds }: { kinds: TableState["kind"][] }) {
   };
   return (
     <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+      <li className="flex items-center gap-2">
+        <svg viewBox="-0.54 -0.3 1.08 0.6" className="h-5 w-9" aria-hidden>
+          <SeatBadge seats={4} x={0} y={0} />
+        </svg>
+        Antal pladser
+      </li>
       {kinds.map((kind) => {
         const s = look({ kind } as TableState);
         return (

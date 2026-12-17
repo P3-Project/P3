@@ -21,7 +21,7 @@ export default function SeatGuestsDialog({ reservation, onClose }: SeatGuestsDia
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-4xl">
+      <DialogContent className="sm:max-w-6xl">
         <DialogHeader>
           <DialogTitle>Placér {reservation.customerName}</DialogTitle>
           <DialogDescription>
@@ -140,7 +140,7 @@ function PlanPicker({ tables, chosen, onToggle }: { tables: FreeTable[]; chosen:
         })}
       </div>
 
-      <div className="h-[min(52vh,480px)] rounded-xl border border-border bg-card p-1.5">
+            <div className="h-[min(60vh,560px)] rounded-xl border border-border bg-card p-1.5">
         <FloorPlan
           area={area}
           seats={allSeats}
