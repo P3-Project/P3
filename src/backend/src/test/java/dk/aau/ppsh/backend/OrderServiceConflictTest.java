@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import org.springframework.web.server.ResponseStatusException;
@@ -94,6 +95,62 @@ class OrderServiceConflictTest {
 
         assertEquals(409, ex.getStatusCode().value());
         assertTrue(order.getItems().isEmpty());
+    }
+
+    // Fortryd: en betalt ordre kan åbnes igen, når bordet er frit
+    @Test
+    void reopenAfLukketOrdre_aabnerOrdren() {
+        RestaurantOrder order = lavOrdre();
+        order.close();
+        when(orders.findById(1)).thenReturn(Optional.of(order));
+        when(orders.findByRestaurantTableTableNumberAndClosedAtIsNullAndCancelledAtIsNull(any()))
+                .thenReturn(Optional.empty());
+
+        service.reopen(1);
+
+        assertTrue(order.isOpen());
+    }
+
+    // Fortryd: en annulleret ordre kan også åbnes igen
+    @Test
+    void reopenAfAnnulleretOrdre_aabnerOrdren() {
+        RestaurantOrder order = lavOrdre();
+        order.cancel();
+        when(orders.findById(1)).thenReturn(Optional.of(order));
+        when(orders.findByRestaurantTableTableNumberAndClosedAtIsNullAndCancelledAtIsNull(any()))
+                .thenReturn(Optional.empty());
+
+        service.reopen(1);
+
+        assertTrue(order.isOpen());
+    }
+
+    // Fortryd: giver 409, hvis bordet allerede har en anden åben ordre
+    @Test
+    void reopenMedAndenAabenOrdrePaaBordet_giver409() {
+        RestaurantOrder order = lavOrdre();
+        order.close();
+        when(orders.findById(1)).thenReturn(Optional.of(order));
+        when(orders.findByRestaurantTableTableNumberAndClosedAtIsNullAndCancelledAtIsNull(any()))
+                .thenReturn(Optional.of(lavOrdre()));
+
+        ResponseStatusException ex = assertThrows(ResponseStatusException.class,
+                () -> service.reopen(1));
+
+        assertEquals(409, ex.getStatusCode().value());
+        assertFalse(order.isOpen()); // ordren er stadig lukket
+    }
+
+    // Fortryd: en ordre der allerede er åben giver 409
+    @Test
+    void reopenAfAabenOrdre_giver409() {
+        RestaurantOrder order = lavOrdre();
+        when(orders.findById(1)).thenReturn(Optional.of(order));
+
+        ResponseStatusException ex = assertThrows(ResponseStatusException.class,
+                () -> service.reopen(1));
+
+        assertEquals(409, ex.getStatusCode().value());
     }
 
     // A14: completeItem på ikke-sendt ret giver 409
