@@ -44,6 +44,8 @@ public class TestOrderSeeder implements CommandLineRunner{
         seed(5, List.of(new Line("2A", 1, "uden oregano")), true);// Pepperoni
         seed(7, List.of(new Line("4", 2, "ekstra ananas")), true);// Hawaii, sent
         seed(7, List.of(new Line("5", 1, null)), false);          // Vesuvio, NOT sent yet (stays with the waiter)
+        seed(12, List.of(new Line("4", 2, "ekstra ananas")), true);// Hawaii, sent
+        seed(12, List.of(new Line("5", 1, null)), false);         // Vesuvio, NOT sent yet (stays with the waiter)
 
         System.out.println("TestOrderSeeder: created test orders");
     }

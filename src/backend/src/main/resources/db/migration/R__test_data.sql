@@ -12,64 +12,22 @@ TRUNCATE order_item, customer_order, reservation_table, reservation,
 
 
 -- ---------- Tables ----------
--- The real tables at PPSH, placed in the floor plan tool by the group.
--- pos_x and pos_y are grid squares on that area's plan, and are decimal
--- because tables are positioned freely rather than on whole squares. They
--- only compare within one area.
-
--- Main room: 21 tables, 86 seats
-INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
-    (1, 4, 'main', 9, 19),
-    (2, 4, 'main', 2, 19),
-    (3, 4, 'main', 2.49, 12.79),
-    (4, 6, 'main', 2, 8),
-    (5, 4, 'main', 8, 13),
-    (6, 4, 'main', 7.98, 8.48),
-    (10, 6, 'main', 1, 1),
-    (11, 4, 'main', 9, 1),
-    (12, 4, 'main', 15.69, 1.01),
-    (13, 4, 'main', 27.76, 0.79),
-    (14, 4, 'main', 32, 4),
-    (15, 4, 'main', 32, 9),
-    (16, 4, 'main', 32, 14),
-    (17, 4, 'main', 32, 19),
-    (18, 4, 'main', 26.69, 18.97),
-    (19, 6, 'main', 26.11, 11.65),
-    (20, 4, 'main', 26.56, 6.35),
-    (21, 2, 'main', 22, 8),
-    (22, 2, 'main', 22, 13),
-    (23, 4, 'main', 14, 13),
-    (24, 4, 'main', 14, 8);
-
--- By the till: 4 tables, 14 seats
-INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
-    (101, 4, 'counter', 2, 5),
-    (102, 4, 'counter', 2, 1),
-    (103, 4, 'counter', 15.76, 5.08),
-    (104, 2, 'counter', 16.18, 1.83);
-
--- Terrace: 10 tables, 32 seats
-INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
-    (25, 2, 'terrace', 26.87, 3.43),
-    (26, 2, 'terrace', 27, 10),
-    (27, 4, 'terrace', 13.89, 3.31),
-    (28, 2, 'terrace', 17, 11),
-    (29, 4, 'terrace', 12, 10),
-    (30, 4, 'terrace', 7, 10),
-    (31, 6, 'terrace', 1, 9),
-    (32, 2, 'terrace', 8.31, 3.31),
-    (33, 2, 'terrace', 3.56, 3.35),
-    (35, 4, 'terrace', 21.98, 3.63);
-
--- By the entrance: 3 tables, 12 seats
-INSERT INTO restaurant_table (table_number, seats, area, pos_x, pos_y) VALUES
-    (40, 4, 'entrance', 1, 6),
-    (41, 4, 'entrance', 5, 6),
-    (42, 4, 'entrance', 12, 6);
+-- PPSH's real tables and seats. Where each table stands (Indenfor, Kasseområdet,
+-- Terrassen, Indgangsområdet) is only drawn in the frontend (features/tables/floorPlan.ts).
+INSERT INTO restaurant_table (table_number, seats) VALUES
+    -- Indenfor
+    (1, 4), (2, 4), (3, 4), (4, 6), (5, 4), (6, 4),
+    (10, 6), (11, 4), (12, 4), (13, 4), (14, 4), (15, 4), (16, 4), (17, 4),
+    (18, 4), (19, 6), (20, 4), (21, 2), (22, 2), (23, 4), (24, 4),
+    -- Kasseområdet
+    (101, 4), (102, 4), (103, 4), (104, 2),
+    -- Terrassen
+    (25, 2), (26, 2), (27, 4), (28, 2), (29, 4), (30, 4), (31, 6), (32, 2), (33, 2), (35, 4),
+    -- Indgangsområdet
+    (40, 4), (41, 4), (42, 4);
 
 
 -- ---------- Staff ----------
-
 INSERT INTO staff (staff_id, staff_number, name, role, active) VALUES
     (1, 'S001', 'Tahir Kayatuz', 'MANAGER', TRUE),
     (2, 'S002', 'Mads Nielsen',  'WAITER',  TRUE),
@@ -92,20 +50,20 @@ INSERT INTO reservation (customer_name, customer_phone, res_date, res_time,
     ('Familien Hansen', '24344454', CURRENT_DATE, '20:00', 8, 'Stort selskab', 150, 'booked'),     -- 5
     ('Lars Pedersen',   '25354555', CURRENT_DATE, '18:30', 4, NULL,            120, 'no_show');    -- 6
 
+
 INSERT INTO reservation_table (reservation_id, table_number) VALUES
-    (1, 6),             -- Jens: table 6 (4 seats), already finished
-    (2, 21),            -- Anna: table 21 (2 seats), sitting there now
-    (3, 22),            -- Mette: table 22 (2 seats)
-    (4, 4),             -- Peter: table 4 (6 seats) - cancelled, so table 4 is free
-    (5, 19), (5, 20),   -- Familien Hansen: tables 19 + 20 pushed together (6 + 4 seats)
-    (6, 12);            -- Lars: table 12 (4 seats) - no-show, so table 12 is free
+    (1, 6),            -- Jens: table 6 (4 seats), already finished
+    (2, 21),           -- Anna: table 21 (2 seats), sitting there now
+    (3, 22),           -- Mette: table 22 (2 seats)
+    (4, 10),           -- Peter: table 10 (6 seats) - cancelled, so table 10 is free
+    (5, 19), (5, 20),  -- Familien Hansen: tables 19 + 20 pushed together (6 + 4 seats)
+    (6, 23);           -- Lars: table 23 (4 seats) - no-show, so table 23 is free
 
 
 -- ---------- Orders (one open order per table, like the OrderService requires) ----------
-
 INSERT INTO customer_order (table_number, staff_id) VALUES
     (1, 2),   -- order 1: grill only
     (3, 2),   -- order 2: mixed pizza + grill
     (4, 2),   -- order 3: grill, 12 minutes old (yellow timer)
     (5, 2),   -- order 4: pizza only, 16 minutes old (red timer)
-    (13, 2);  -- order 5: mixed, one item NOT sent yet
+    (12, 2);  -- order 5: mixed, one item NOT sent yet

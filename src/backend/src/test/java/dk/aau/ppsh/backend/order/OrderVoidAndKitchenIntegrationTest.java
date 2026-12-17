@@ -9,12 +9,14 @@ import dk.aau.ppsh.backend.order.OrderDtos.OrderDto;
 import dk.aau.ppsh.backend.order.OrderDtos.OrderItemDto;
 import dk.aau.ppsh.backend.tables.RestaurantTable;
 import dk.aau.ppsh.backend.tables.RestaurantTableRepository;
+import dk.aau.ppsh.backend.database.TestDatabase;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.context.annotation.Import;
 
 import java.util.List;
 import java.util.Set;
@@ -37,6 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * aktiv, og mindst ét bord ikke har en åben ordre.
  */
 @SpringBootTest
+@Import(TestDatabase.class) // fresh database with R__test_data and the menu
 @Transactional
 class OrderVoidAndKitchenIntegrationTest {
 

@@ -4,7 +4,6 @@ import TimeSelect from "./TimeSelect";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   createReservation,
-  type NewReservation,
   type Reservation,
 } from "../../features/Reservation/reservationApi";
 import SeatGuestsDialog from "./SeatGuestsDialog";
