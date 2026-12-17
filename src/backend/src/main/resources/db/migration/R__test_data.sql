@@ -13,7 +13,7 @@ TRUNCATE order_item, customer_order, reservation_table, reservation,
 
 -- ---------- Tables ----------
 -- PPSH's real tables and seats. Where each table stands (Indenfor, Kasseområdet,
--- Terrassen, Indgangsområdet) is only drawn in the frontend (features/tables/floorPlan.ts).
+-- Terrassen, Indgangsområdet) is only drawn in the frontend (features/tables/tableLayout.ts).
 INSERT INTO restaurant_table (table_number, seats) VALUES
     -- Indenfor
     (1, 4), (2, 4), (3, 4), (4, 6), (5, 4), (6, 4),
@@ -61,6 +61,9 @@ INSERT INTO reservation_table (reservation_id, table_number) VALUES
 
 
 -- ---------- Orders (one open order per table, like the OrderService requires) ----------
+-- No orders here on purpose. The dishes are loaded by MenuDataLoader (Java) after Flyway has run,
+-- so this file can't know their ids. TestOrderSeeder creates the test orders with their dishes
+-- instead (tables 1, 3, 4, 5 and 12), and only when there are no orders at all.
 INSERT INTO customer_order (table_number, staff_id) VALUES
     (1, 2),   -- order 1: grill only
     (3, 2),   -- order 2: mixed pizza + grill

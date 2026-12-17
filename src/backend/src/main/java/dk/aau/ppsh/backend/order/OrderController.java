@@ -46,6 +46,13 @@ public class OrderController {
         return service.updateItem(orderId, orderItemId, req);
     }
 
+    // Edit a dish that's already in the kitchen: new quantity and/or note
+    @PutMapping("/{orderId}/items/{orderItemId}/edit")
+    public OrderDto editSentItem(@PathVariable Integer orderId, @PathVariable Integer orderItemId,
+                                 @Valid @RequestBody UpdateItemRequest req) {
+        return service.editSentItem(orderId, orderItemId, req);
+    }
+
     @DeleteMapping("/{orderId}/items/{orderItemId}")
     public OrderDto removeItem(@PathVariable Integer orderId, @PathVariable Integer orderItemId) {
         return service.removeItem(orderId, orderItemId);

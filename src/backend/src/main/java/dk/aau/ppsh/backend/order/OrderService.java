@@ -140,6 +140,24 @@ public class OrderService {
         return toDto(order);
     }
 
+    // Edit a dish that was already sent, e.g. 5 -> 3 Moro, or "uden løg" added afterwards.
+    // The line is changed in place, so the kitchen screen shows the new quantity and note on its
+    // next refresh. To remove the dish completely, use voidItem instead (quantity is at least 1).
+    public OrderDto editSentItem(Integer orderId, Integer orderItemId, UpdateItemRequest req) {
+        RestaurantOrder order = findOpen(orderId);
+        OrderItem item = findItem(order, orderItemId);
+        if (!item.isSent())
+            throw conflict("Retten er ikke sendt endnu");
+        if (item.isVoided())
+            throw conflict("Retten er annulleret");
+        // A finished dish can't be made "more finished": extra portions are new dishes for the kitchen
+        if (item.isCompleted() && req.quantity() > item.getQuantity())
+            throw conflict("Retten er allerede lavet. Tilføj flere fra menuen i stedet");
+        item.setQuantity(req.quantity());
+        item.setNote(cleanNote(req.note()));
+        return toDto(order);
+    }
+
     public OrderDto removeItem(Integer orderId, Integer orderItemId) {
         RestaurantOrder order = findOpen(orderId);
         OrderItem item = findItem(order, orderItemId);

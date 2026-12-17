@@ -70,6 +70,7 @@ function TableOrder({ tableNumber, menuItems, onBack }: { tableNumber: number; m
           onChangeQuantity={order.changeQuantity}
           onRemove={order.remove}
           onVoid={order.voidLine}
+          onEditSent={order.editSent}
           onNote={order.setNote}
           onSend={order.send}
           onCancel={order.removeUnsent}

@@ -32,6 +32,9 @@ const api = {
     send: (orderId: number) => request<OrderDto>(`/${orderId}/send`, "POST"),
     close: (orderId: number) => request<OrderDto>(`/${orderId}/close`, "POST"),
     cancel: (orderId: number) => request<OrderDto>(`/${orderId}/cancel`, "POST"),
+    // A SENT dish: new quantity and/or note. The kitchen sees the change on its next refresh
+    editSentItem: (orderId: number, line: OrderItemDto, quantity: number, note: string | null) =>
+        request<OrderDto>(`/${orderId}/items/${line.orderItemId}/edit`, "PUT", { quantity, note }),
     // A SENT dish can't be deleted (the kitchen may be making it), so it's marked as cancelled instead
     voidItem: (orderId: number, line: OrderItemDto) => request<OrderDto>(`/${orderId}/items/${line.orderItemId}/void`, "POST"),
 };
@@ -121,16 +124,25 @@ export function useTableOrder(tableNumber: number){
         // a while, the kitchen gets a notice. It stays in the database (marked cancelled) for the history.
         voidLine: (line: OrderItemDto) => order && run(() => api.voidItem(order.orderId, line)),
 
+        // Edit a dish that was already sent (from the "Ret" pop-up). 0 portions = remove it (void)
+        editSent: (line: OrderItemDto, quantity: number, note: string) =>
+            order &&
+            run(() =>
+                quantity <= 0
+                    ? api.voidItem(order.orderId, line)
+                    : api.editSentItem(order.orderId, line, quantity, note.trim() || null),
+        ),
+
         // "Annullér": remove everything that hasn't been sent yet (sent dishes stay, the kitchen is making them)
         removeUnsent: () =>
-      order &&
-      run(async () => {
-        let updated = order;
-        for (const line of order.items.filter((l) => l.sentAt === null)) {
-          updated = await api.removeItem(order.orderId, line);
-        }
-        return cancelIfEmpty(updated);
-      }),
+        order &&
+        run(async () => {
+            let updated = order;
+            for (const line of order.items.filter((l) => l.sentAt === null)) {
+            updated = await api.removeItem(order.orderId, line);
+            }
+            return cancelIfEmpty(updated);
+        }),
 
         send: () => order && run(() => api.send(order.orderId)),
 
