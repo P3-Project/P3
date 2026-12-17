@@ -6,7 +6,8 @@
   "price" : 79,
   "priceText" : "79,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "2",
@@ -15,7 +16,8 @@
   "price" : 85,
   "priceText" : "85,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "2A",
@@ -24,7 +26,8 @@
   "price" : 85,
   "priceText" : "85,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "3",
@@ -33,7 +36,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "4",
@@ -42,7 +46,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "5",
@@ -51,7 +56,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "6",
@@ -60,7 +66,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "7",
@@ -69,7 +76,8 @@
   "price" : 85,
   "priceText" : "85,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "8",
@@ -78,7 +86,8 @@
   "price" : 85,
   "priceText" : "85,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "9",
@@ -87,7 +96,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "10",
@@ -96,7 +106,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "11",
@@ -105,7 +116,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "12",
@@ -114,7 +126,8 @@
   "price" : 98,
   "priceText" : "98,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "13",
@@ -123,7 +136,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "14",
@@ -132,7 +146,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "15",
@@ -141,7 +156,8 @@
   "price" : 92,
   "priceText" : "92,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "16",
@@ -150,7 +166,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "17",
@@ -159,7 +176,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "18",
@@ -168,7 +186,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "19",
@@ -177,7 +196,8 @@
   "price" : 92,
   "priceText" : "92,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "20",
@@ -186,7 +206,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "21",
@@ -195,7 +216,8 @@
   "price" : 134,
   "priceText" : "134,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "22",
@@ -204,7 +226,8 @@
   "price" : 100,
   "priceText" : "100,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "23",
@@ -213,7 +236,8 @@
   "price" : 100,
   "priceText" : "100,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "24",
@@ -222,7 +246,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "25",
@@ -231,7 +256,8 @@
   "price" : 92,
   "priceText" : "92,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "26",
@@ -240,7 +266,8 @@
   "price" : 92,
   "priceText" : "92,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "27",
@@ -249,7 +276,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "28",
@@ -258,7 +286,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "29",
@@ -267,7 +296,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "30",
@@ -276,7 +306,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "31",
@@ -285,7 +316,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "32",
@@ -294,7 +326,8 @@
   "price" : 93,
   "priceText" : "93,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "33",
@@ -303,7 +336,8 @@
   "price" : 45,
   "priceText" : "45,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "34",
@@ -312,7 +346,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "35",
@@ -321,7 +356,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "36",
@@ -330,7 +366,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "36A",
@@ -339,7 +376,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "111",
@@ -348,7 +386,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "112",
@@ -357,7 +396,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "112A",
@@ -366,7 +406,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "113",
@@ -375,7 +416,8 @@
   "price" : 93,
   "priceText" : "93,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "114",
@@ -384,7 +426,8 @@
   "price" : 94,
   "priceText" : "94,-",
   "lunchOffer" : true,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "115",
@@ -393,7 +436,8 @@
   "price" : 100,
   "priceText" : "100,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "116",
@@ -402,7 +446,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "117",
@@ -411,7 +456,8 @@
   "price" : 97,
   "priceText" : "97,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "118",
@@ -420,7 +466,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "119",
@@ -429,7 +476,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "135",
@@ -438,7 +486,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "136",
@@ -447,7 +496,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "137",
@@ -456,7 +506,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "138",
@@ -465,7 +516,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "139",
@@ -474,7 +526,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "145",
@@ -483,7 +536,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "146",
@@ -492,7 +546,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "147",
@@ -501,7 +556,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "148",
@@ -510,7 +566,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "149",
@@ -519,7 +576,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza",
   "number" : "149A",
@@ -528,7 +586,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "124",
@@ -537,7 +596,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "125",
@@ -546,7 +606,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "126",
@@ -555,7 +616,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "127",
@@ -564,7 +626,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "128",
@@ -573,7 +636,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "129",
@@ -582,7 +646,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "129A",
@@ -591,7 +656,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "129B",
@@ -600,7 +666,8 @@
   "price" : 134,
   "priceText" : "134,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "150",
@@ -609,7 +676,8 @@
   "price" : 134,
   "priceText" : "134,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza deluxe",
   "number" : "151",
@@ -618,7 +686,8 @@
   "price" : 134,
   "priceText" : "134,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Mexicansk pizza",
   "number" : "101",
@@ -627,7 +696,8 @@
   "price" : 105,
   "priceText" : "105,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Mexicansk pizza",
   "number" : "102",
@@ -636,7 +706,8 @@
   "price" : 105,
   "priceText" : "105,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Mexicansk pizza",
   "number" : "103",
@@ -645,7 +716,8 @@
   "price" : 105,
   "priceText" : "105,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Mexicansk pizza",
   "number" : "104",
@@ -654,7 +726,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Mexicansk pizza",
   "number" : "104A",
@@ -663,7 +736,8 @@
   "price" : 103,
   "priceText" : "103,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "105",
@@ -672,7 +746,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "106",
@@ -681,7 +756,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "107",
@@ -690,7 +766,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "108",
@@ -699,7 +776,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "109",
@@ -708,7 +786,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "110",
@@ -717,7 +796,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salat pizza",
   "number" : "110A",
@@ -726,7 +806,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Nachos pizza",
   "number" : "180",
@@ -735,7 +816,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Nachos pizza",
   "number" : "181",
@@ -744,7 +826,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Nachos pizza",
   "number" : "182",
@@ -753,7 +836,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Nachos pizza",
   "number" : "183",
@@ -762,7 +846,8 @@
   "price" : 108,
   "priceText" : "108,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Nachos pizza",
   "number" : "184",
@@ -771,7 +856,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pulled pork pizza",
   "number" : "201",
@@ -780,7 +866,8 @@
   "price" : 104,
   "priceText" : "104,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pulled pork pizza",
   "number" : "202",
@@ -789,7 +876,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pulled pork pizza",
   "number" : "203",
@@ -798,7 +886,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pulled pork pizza",
   "number" : "204",
@@ -807,7 +896,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pulled pork pizza",
   "number" : "205",
@@ -816,7 +906,8 @@
   "price" : 114,
   "priceText" : "114,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza-sandwich",
   "number" : null,
@@ -825,7 +916,8 @@
   "price" : 90,
   "priceText" : "90.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza-pommes frites",
   "number" : null,
@@ -834,7 +926,8 @@
   "price" : 104,
   "priceText" : "104.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Pizza-pommes frites",
   "number" : null,
@@ -843,7 +936,8 @@
   "price" : 120,
   "priceText" : "120.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Halv indbagt pizza",
   "number" : "130",
@@ -852,7 +946,8 @@
   "price" : 103,
   "priceText" : "103.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Halv indbagt pizza",
   "number" : "131",
@@ -861,7 +956,8 @@
   "price" : 103,
   "priceText" : "103.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Halv indbagt pizza",
   "number" : "132",
@@ -870,7 +966,8 @@
   "price" : 103,
   "priceText" : "103.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Halv indbagt pizza",
   "number" : "133",
@@ -879,7 +976,8 @@
   "price" : 104,
   "priceText" : "104.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Halv indbagt pizza",
   "number" : "134",
@@ -888,7 +986,8 @@
   "price" : 103,
   "priceText" : "103.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Durum",
   "number" : "83",
@@ -897,7 +996,8 @@
   "price" : 109,
   "priceText" : "109.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Durum",
   "number" : "83A",
@@ -906,7 +1006,8 @@
   "price" : 95,
   "priceText" : "95.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Durum",
   "number" : "83B",
@@ -915,7 +1016,8 @@
   "price" : 95,
   "priceText" : "95.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Durum",
   "number" : "83C",
@@ -924,7 +1026,8 @@
   "price" : 109,
   "priceText" : "109.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Durum",
   "number" : "83D",
@@ -933,7 +1036,8 @@
   "price" : 109,
   "priceText" : "109.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Kebab-specialiteter",
   "number" : "40A",
@@ -942,7 +1046,8 @@
   "price" : 85,
   "priceText" : "85.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Kebab-specialiteter",
   "number" : "40B",
@@ -951,7 +1056,8 @@
   "price" : 109,
   "priceText" : "109.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Kebab-specialiteter",
   "number" : "40C",
@@ -960,7 +1066,8 @@
   "price" : 109,
   "priceText" : "109.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Kebab-specialiteter",
   "number" : "40D",
@@ -969,7 +1076,8 @@
   "price" : 115,
   "priceText" : "115.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "41",
@@ -978,7 +1086,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "43",
@@ -987,7 +1096,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "44",
@@ -996,7 +1106,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "45",
@@ -1005,7 +1116,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "46",
@@ -1014,7 +1126,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "48",
@@ -1023,7 +1136,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Hjemmelavet pita",
   "number" : "49",
@@ -1032,7 +1146,8 @@
   "price" : 70,
   "priceText" : "70.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : "50",
@@ -1041,7 +1156,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : "51",
@@ -1050,7 +1166,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : "52",
@@ -1059,7 +1176,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : "53",
@@ -1068,7 +1186,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : "54",
@@ -1077,7 +1196,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : "55",
@@ -1086,7 +1206,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Pasta",
   "number" : null,
@@ -1095,7 +1216,8 @@
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Nachos",
   "number" : "140",
@@ -1104,7 +1226,8 @@
   "price" : 87,
   "priceText" : "87.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Nachos",
   "number" : "141",
@@ -1113,7 +1236,8 @@
   "price" : 87,
   "priceText" : "87.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Nachos",
   "number" : "142",
@@ -1122,7 +1246,8 @@
   "price" : 73,
   "priceText" : "73.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Børnemenu",
   "number" : "37",
@@ -1131,7 +1256,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Børnemenu",
   "number" : "37A",
@@ -1140,7 +1266,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Børnemenu",
   "number" : "37B",
@@ -1149,7 +1276,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Børnemenu",
   "number" : "38",
@@ -1158,7 +1286,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Børnemenu",
   "number" : "38A",
@@ -1167,7 +1296,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Børnemenu",
   "number" : "39",
@@ -1176,16 +1306,18 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Børnemenu",
   "number" : "39A",
-  "name" : "BØRNE KYLLINGENUGGETS 6",
-  "description" : "stk. med pommes frites, ketchup og remoulade",
+  "name" : "BØRNE KYLLINGENUGGETS",
+  "description" : "6 stk. med pommes frites, ketchup og remoulade",
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Børnemenu",
   "number" : "40",
@@ -1194,7 +1326,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Burgere",
   "number" : "67",
@@ -1203,7 +1336,8 @@
   "price" : 74,
   "priceText" : "74,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "69",
@@ -1212,7 +1346,8 @@
   "price" : 70,
   "priceText" : "70,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "70",
@@ -1221,7 +1356,8 @@
   "price" : 80,
   "priceText" : "80,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "70A",
@@ -1230,7 +1366,8 @@
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "71",
@@ -1239,7 +1376,8 @@
   "price" : 69,
   "priceText" : "69,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "72",
@@ -1248,7 +1386,8 @@
   "price" : 65,
   "priceText" : "65,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "73",
@@ -1257,7 +1396,8 @@
   "price" : 70,
   "priceText" : "70,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "73A",
@@ -1266,52 +1406,58 @@
   "price" : 77,
   "priceText" : "77,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "120",
   "name" : "BURGER 1",
-  "description" : "- ca. 200g. grillbøf, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
+  "description" : "ca. 200g. grillbøf, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
   "price" : 119,
   "priceText" : "119,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "121",
   "name" : "BURGER 2",
-  "description" : "- ca. 200g. grillbøf, ost, bacon, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
+  "description" : "ca. 200g. grillbøf, ost, bacon, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
   "price" : 135,
   "priceText" : "135,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "122",
   "name" : "BURGER 3",
-  "description" : "- ca. 200g. grillbøf, ost, jalapeños, tacosauce, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
+  "description" : "ca. 200g. grillbøf, ost, jalapeños, tacosauce, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
   "price" : 135,
   "priceText" : "135,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "123",
   "name" : "BURGER 4",
-  "description" : "- ca. 200g. grillbøf, ost, spejlæg, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
+  "description" : "ca. 200g. grillbøf, ost, spejlæg, salat, agurk, tomat, rødløg, ketchup, burger- og cremefraichedressing",
   "price" : 135,
   "priceText" : "135,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "123A",
   "name" : "XL AMERICAN BURGER",
-  "description" : "- med 2 bøffer à 200g, ost, bacon, salat, rødløg, salat, agurk ketchup, burger- og cremefraichedressing",
+  "description" : "med 2 bøffer à 200g, ost, bacon, salat, rødløg, salat, agurk ketchup, burger- og cremefraichedressing",
   "price" : 179,
   "priceText" : "179,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "74",
@@ -1320,7 +1466,8 @@
   "price" : 45,
   "priceText" : "45,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "75",
@@ -1329,7 +1476,8 @@
   "price" : 55,
   "priceText" : "55,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "76",
@@ -1338,16 +1486,18 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Burgere",
   "number" : "77",
-  "name" : "INDBAGTE REJER 10",
-  "description" : "stk. med pommes frites, ketchup, remoulade, salat og dressing",
+  "name" : "INDBAGTE REJER",
+  "description" : "10 stk. med pommes frites, ketchup, remoulade, salat og dressing",
   "price" : 105,
   "priceText" : "105,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Bagt kartoffel med fyld",
   "number" : null,
@@ -1356,16 +1506,18 @@
   "price" : 89,
   "priceText" : "89.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Snackkurv",
   "number" : null,
-  "name" : "SNACKKURV 3",
-  "description" : "løgringe, 3 mozzarellasticks, 3 indbagte jalapeños, 3 indbagte rejer, lidt pommes frites, BBQ-sauce og hvidløgsmayo",
+  "name" : "SNACKKURV",
+  "description" : "3 løgringe, 3 mozzarellasticks, 3 indbagte jalapeños, 3 indbagte rejer, lidt pommes frites, BBQ-sauce og hvidløgsmayo",
   "price" : 99,
   "priceText" : "99.-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "57",
@@ -1374,7 +1526,8 @@
   "price" : 90,
   "priceText" : "90,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "58",
@@ -1383,7 +1536,8 @@
   "price" : 70,
   "priceText" : "70,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "59",
@@ -1392,7 +1546,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "60",
@@ -1401,7 +1556,8 @@
   "price" : 90,
   "priceText" : "90,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "61",
@@ -1410,7 +1566,8 @@
   "price" : 90,
   "priceText" : "90,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "62",
@@ -1419,7 +1576,8 @@
   "price" : 90,
   "priceText" : "90,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "63",
@@ -1428,7 +1586,8 @@
   "price" : 90,
   "priceText" : "90,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "64",
@@ -1437,7 +1596,8 @@
   "price" : 70,
   "priceText" : "70,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "65",
@@ -1446,7 +1606,8 @@
   "price" : 99,
   "priceText" : "99,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Salater",
   "number" : "66",
@@ -1455,25 +1616,28 @@
   "price" : 60,
   "priceText" : "60,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Salater",
   "number" : "66A",
   "name" : "PESTROBRØD",
-  "description" : "- NYHED",
+  "description" : "NYHED",
   "price" : 60,
   "priceText" : "60,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "PIZZA"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "78",
   "name" : "ADANA KEBAB (STÆRK)",
-  "description" : "- 2 stk. stærk krydret tyrkisk ret med oksefars på spyd, steak house pommes frites, champignonsauce, tzatziki, salat og cremefraichedressing",
+  "description" : "2 stk. stærk krydret tyrkisk ret med oksefars på spyd, steak house pommes frites, champignonsauce, tzatziki, salat og cremefraichedressing",
   "price" : 129,
   "priceText" : "129,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "79",
@@ -1482,7 +1646,8 @@
   "price" : 95,
   "priceText" : "95,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "79A",
@@ -1491,7 +1656,8 @@
   "price" : 115,
   "priceText" : "115,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "80",
@@ -1500,34 +1666,38 @@
   "price" : 209,
   "priceText" : "209,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "81",
-  "name" : "KURDISK BØF (STÆRK) 3",
-  "description" : "stk. krydrede oksehakkebøffer med pebersauce, steak house pommes frites, salat, cremefraichedressing og tzatziki",
+  "name" : "KURDISK BØF (STÆRK)",
+  "description" : "3 stk. krydrede oksehakkebøffer med pebersauce, steak house pommes frites, salat, cremefraichedressing og tzatziki",
   "price" : 129,
   "priceText" : "129,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "82",
-  "name" : "GRÆSK BØF 4",
-  "description" : "stk. krydrede oksehakkebøffer med champignonsauce eller bearnaisesauce, pommes sautes, salat, cremefraichedressing og tzatziki",
+  "name" : "GRÆSK BØF",
+  "description" : "4 stk. krydrede oksehakkebøffer med champignonsauce eller bearnaisesauce, pommes sautes, salat, cremefraichedressing og tzatziki",
   "price" : 129,
   "priceText" : "129,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "84",
-  "name" : "LAMMEKOTELET 3",
-  "description" : "stk. serveres med pommes sautes, champignonsauce eller bearnaisesauce salat og cremefraichedressing",
+  "name" : "LAMMEKOTELET",
+  "description" : "3 stk. serveres med pommes sautes, champignonsauce eller bearnaisesauce salat og cremefraichedressing",
   "price" : 189,
   "priceText" : "189,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "85",
@@ -1536,7 +1706,8 @@
   "price" : 119,
   "priceText" : "119,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "86",
@@ -1545,7 +1716,8 @@
   "price" : 119,
   "priceText" : "119,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "87",
@@ -1554,25 +1726,28 @@
   "price" : 119,
   "priceText" : "119,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "88",
   "name" : "GRILL KYLLING",
-  "description" : "- 1/2 kylling - ca. 450g. med pommes frites, remoulade, ketchup, salat og cremefraichedressing",
+  "description" : "1/2 kylling - ca. 450g. med pommes frites, remoulade, ketchup, salat og cremefraichedressing",
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "88A",
   "name" : "GRILL KYLLING",
-  "description" : "- 1/2 kylling - ca. 450g",
+  "description" : "1/2 kylling - ca. 450g",
   "price" : 89,
   "priceText" : "89,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "89",
@@ -1581,16 +1756,18 @@
   "price" : 209,
   "priceText" : "209,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "90",
-  "name" : "FISKEFILET 2",
-  "description" : "stk med pommes frites, ketchup, remoulade, salat og cremefraichedressing",
+  "name" : "FISKEFILET",
+  "description" : "2 stk med pommes frites, ketchup, remoulade, salat og cremefraichedressing",
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "91",
@@ -1599,7 +1776,8 @@
   "price" : 129,
   "priceText" : "129,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "92",
@@ -1608,16 +1786,18 @@
   "price" : 249,
   "priceText" : "249,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "93",
   "name" : "T-BONE STEAK",
-  "description" : "- ca. 400g. med pommes sautes, champignonsauce, bearnaisesauce, salat og cremefraichedressing",
+  "description" : "ca. 400g. med pommes sautes, champignonsauce, bearnaisesauce, salat og cremefraichedressing",
   "price" : 289,
   "priceText" : "289,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "94",
@@ -1626,77 +1806,86 @@
   "price" : 209,
   "priceText" : "209,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "95",
   "name" : "STEAK AF OKSEFILET",
-  "description" : "- ca. 250g. med champignonsauce, steak house pommes frites, salat og cremefraichedressing",
+  "description" : "ca. 250g. med champignonsauce, steak house pommes frites, salat og cremefraichedressing",
   "price" : 209,
   "priceText" : "209,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "96",
-  "name" : "CRISPY CHICKEN 2",
-  "description" : "stk. paneret kyllingefilet med pommes frites, remoulade, ketchup, salat og cremefraichedressing",
+  "name" : "CRISPY CHICKEN",
+  "description" : "2 stk. paneret kyllingefilet med pommes frites, remoulade, ketchup, salat og cremefraichedressing",
   "price" : 109,
   "priceText" : "109,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "97",
   "name" : "KYLLINGESPYD",
-  "description" : "- 2 spyd med marineret kylling, med steak house pommes frites, stegte snackpeber og tomat champignonsauce eller bearnaisesauce, salat og cremefraiche dressing",
+  "description" : "2 spyd med marineret kylling, med steak house pommes frites, stegte snackpeber og tomat champignonsauce eller bearnaisesauce, salat og cremefraiche dressing",
   "price" : 169,
   "priceText" : "169,-",
   "lunchOffer" : false,
-  "charcoalGrill" : false
+  "charcoalGrill" : false,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "100",
   "name" : "WHISKEY STEAK AF OKSEFILET",
-  "description" : "- ca. 250g. med whiskeysauce, steak house pommes frites, salat og cremefraichedressing",
+  "description" : "ca. 250g. med whiskeysauce, steak house pommes frites, salat og cremefraichedressing",
   "price" : 209,
   "priceText" : "209,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "162",
   "name" : "GRILLET OKSEMØRBRAD",
-  "description" : "- ca. 200g. med bearnaisesauce, steak house pommes frites, salat og cremefraichedressing",
+  "description" : "ca. 200g. med bearnaisesauce, steak house pommes frites, salat og cremefraichedressing",
   "price" : 249,
   "priceText" : "249,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "163",
   "name" : "GRILLET OKSEMØRBRAD",
-  "description" : "- ca. 200g. med pebersauce, steak house pommes frites, salat og cremefraichedressing",
+  "description" : "ca. 200g. med pebersauce, steak house pommes frites, salat og cremefraichedressing",
   "price" : 249,
   "priceText" : "249,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "164",
   "name" : "GRILLET OKSEMØRBRAD",
-  "description" : "- ca. 200g. med champignonsauce, steak house pommes frites, salat og cremefraichedressing",
+  "description" : "ca. 200g. med champignonsauce, steak house pommes frites, salat og cremefraichedressing",
   "price" : 249,
   "priceText" : "249,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 }, {
   "category" : "Grill og steak specialiteter",
   "number" : "166",
   "name" : "GRILLET OKSEMØRBRAD",
-  "description" : "- ca. 200g. med whiskeysauce, steak house pommes frites, salat og cremefraichedressing",
+  "description" : "ca. 200g. med whiskeysauce, steak house pommes frites, salat og cremefraichedressing",
   "price" : 249,
   "priceText" : "249,-",
   "lunchOffer" : false,
-  "charcoalGrill" : true
+  "charcoalGrill" : true,
+  "station" : "GRILL"
 } ]

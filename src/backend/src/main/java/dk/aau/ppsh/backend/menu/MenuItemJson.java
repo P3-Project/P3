@@ -10,5 +10,6 @@ public record MenuItemJson(
         Integer price,
         String description,
         String category,
-        Boolean charcoalGrill // true for dishes made on the charcoal grill
+        Boolean charcoalGrill, // true for dishes made on the charcoal grill
+        String station // "PIZZA" or "GRILL": which kitchen makes it (null in old files)
 ) {}

@@ -28,7 +28,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 
 
-
+import dk.aau.ppsh.backend.staff.StaffRepository;
 import dk.aau.ppsh.backend.tables.RestaurantTableRepository;
 import dk.aau.ppsh.backend.tables.reservation.ReservationTableRepository;
 
@@ -40,13 +40,14 @@ class ReservationControllerTest {
 @Mock ReservationRepository reservations;
 @Mock ReservationTableRepository reservationTables;
 @Mock RestaurantTableRepository tables;
+@Mock StaffRepository staff; // only used when a reservation says who registered it
 private MockMvc mvc;
 
 
 @BeforeEach
 void setUp() {
 
-ReservationService service = new ReservationService(reservations, reservationTables, tables);
+ReservationService service = new ReservationService(reservations, reservationTables, tables, staff);
 mvc = MockMvcBuilders.standaloneSetup(new ReservationController(service)).build();
 }
 

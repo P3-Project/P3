@@ -3,11 +3,15 @@ package dk.aau.ppsh.backend.reservation;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import dk.aau.ppsh.backend.staff.Staff;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -48,6 +52,20 @@ public class Reservation {
     private String specialRequest;
 
     private String status;
+
+    // The waiter or manager who registered the reservation (C.2).
+    // NULL for reservations made before this was recorded.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "staff_id")
+    private Staff createdBy;
+
+    public Staff getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(Staff createdBy) {
+        this.createdBy = createdBy;
+    }
 
     public Integer getReservationId() {
         return reservationId;
