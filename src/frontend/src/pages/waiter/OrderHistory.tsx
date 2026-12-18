@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 
 import { formatPrice, toTitleCase } from "@/lib/format";
-import { dayLabel, formatClock, groupByDay, useOrderHistory, type OrderDto, type OrderStatus } from "@/features/orders/history";
+import { dayLabel, formatClock, groupByDay, useOrderHistory, useReopenOrder, type OrderDto, type OrderStatus } from "@/features/orders/history";
 
 // How far back the staff can look
 const RANGES = [
@@ -110,6 +110,8 @@ function OrderRow({ order }: { order: OrderDto }) {
   const status = statusStyle[order.status];
     const dishCount = order.items.filter((i) => !i.voidedAt).reduce((sum, i) => sum + i.quantity, 0);
 
+    const reopen = useReopenOrder();
+
   return (
     <li>
       <details className="group">
@@ -140,6 +142,23 @@ function OrderRow({ order }: { order: OrderDto }) {
               <span className="tabular-nums">{formatPrice(item.price * item.quantity)}</span>
             </li>
           ))}
+            {/* Undo: a paid or cancelled order can be reopened again, if the table is free*/}
+            {order.status !== "OPEN" && (
+            <li className="flex flex-wrap items-center gap-3 pt-2">
+            <button
+            type="button"
+            onClick={() => reopen.mutate(order.orderId)}
+            disabled={reopen.isPending}
+            className="h-11 rounded-lg border bg-card px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">
+            {reopen.isPending ? "Åbner..." : "Fortryd · åbn ordren igen"}            
+            </button>
+            {reopen.isError && (
+              <span role="alert" className="text-sm text-destructive">
+              {reopen.error.message}
+              </span>
+            )}
+              </li>
+            )}
           <li className="pt-1 text-xs text-muted-foreground">
             Ordre #{order.orderId}
             {order.closedAt && ` · betalt kl. ${formatClock(order.closedAt)}`}

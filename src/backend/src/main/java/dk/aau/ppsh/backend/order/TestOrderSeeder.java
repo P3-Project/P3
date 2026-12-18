@@ -1,16 +1,14 @@
 package dk.aau.ppsh.backend.order;
 
-import dk.aau.ppsh.backend.menu.MenuItemRepository;
-import dk.aau.ppsh.backend.order.OrderService;
-import dk.aau.ppsh.backend.order.RestaurantOrder;
-import dk.aau.ppsh.backend.order.RestaurantOrderRepository;
-import dk.aau.ppsh.backend.order.OrderDtos.AddItemRequest;
-import dk.aau.ppsh.backend.order.OrderDtos.CreateOrderRequest;
+import java.util.List;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
+import dk.aau.ppsh.backend.menu.MenuItemRepository;
+import dk.aau.ppsh.backend.order.OrderDtos.AddItemRequest;
+import dk.aau.ppsh.backend.order.OrderDtos.CreateOrderRequest;
 
 
 @Component

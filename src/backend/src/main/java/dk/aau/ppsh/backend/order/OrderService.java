@@ -1,23 +1,30 @@
 package dk.aau.ppsh.backend.order;
 
-import dk.aau.ppsh.backend.menu.MenuItem;
-import dk.aau.ppsh.backend.menu.MenuItemRepository;
-import dk.aau.ppsh.backend.tables.RestaurantTable;
-import dk.aau.ppsh.backend.tables.RestaurantTableRepository;
-import dk.aau.ppsh.backend.order.OrderDtos.*;
-import dk.aau.ppsh.backend.staff.Staff;
-import dk.aau.ppsh.backend.staff.StaffRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import dk.aau.ppsh.backend.menu.MenuItem;
+import dk.aau.ppsh.backend.menu.MenuItemRepository;
+import dk.aau.ppsh.backend.order.OrderDtos.AddItemRequest;
+import dk.aau.ppsh.backend.order.OrderDtos.CreateOrderRequest;
+import dk.aau.ppsh.backend.order.OrderDtos.KitchenItemDto;
+import dk.aau.ppsh.backend.order.OrderDtos.KitchenVoidDto;
+import dk.aau.ppsh.backend.order.OrderDtos.OrderDto;
+import dk.aau.ppsh.backend.order.OrderDtos.OrderItemDto;
+import dk.aau.ppsh.backend.order.OrderDtos.UpdateItemRequest;
+import dk.aau.ppsh.backend.staff.Staff;
+import dk.aau.ppsh.backend.staff.StaffRepository;
+import dk.aau.ppsh.backend.tables.RestaurantTable;
+import dk.aau.ppsh.backend.tables.RestaurantTableRepository;
 
 // All the rules about orders live here, the controllers only translate HTTP.
 @Service
@@ -187,6 +194,12 @@ public class OrderService {
 
     public OrderDto cancel(Integer orderId) {
         RestaurantOrder order = findOpen(orderId);
+        // All the dishes, that the kitchen are currently making are marked as cancelled, 
+        // so that the kitchen gets the same notice as when one dish is removed
+        order.getItems().stream()
+                .filter(i -> i.isSent() && !i.isCompleted() && !i.isVoided())
+                .forEach(OrderItem::markVoided);
+                
         order.cancel();
         return toDto(order);
     }
