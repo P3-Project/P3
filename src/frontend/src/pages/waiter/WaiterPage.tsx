@@ -68,6 +68,7 @@ function TableOrder({ tableNumber, menuItems, onBack }: { tableNumber: number; m
           onSend={order.send}
           onCancel={order.removeUnsent}
           onVoid={order.voidLine}
+          onEditSent={order.editSent}
           onClose={() => {
             order.close();
             onBack(); // the table is done -> back to the overview

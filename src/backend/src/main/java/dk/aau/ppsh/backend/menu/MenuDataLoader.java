@@ -36,7 +36,9 @@ public class MenuDataLoader implements CommandLineRunner {
             });
 
             List<MenuItem> entities = items.stream()
-                    .map(j -> new MenuItem(j.number(), j.name(), j.price(), j.category(), j.description(), j.charcoalGrill()))
+                .map(j -> j.station() != null
+                    ? MenuItem.added(j.number(), j.name(), j.price(), j.category(), j.description(), j.station())
+                    : new MenuItem(j.number(), j.name(), j.price(), j.category(), j.description(), j.charcoalGrill()))
                     .toList();
 
             repo.saveAll(entities);

@@ -18,7 +18,8 @@ public final class ReservationDtos{
         @NotNull(message = "Dato er påkrævet") LocalDate resDate,
         @NotNull(message = "Tidspunkt er påkrævet") LocalTime resTime,
         @NotNull @Min(value = 1, message = "Der skal være mindst én gæst") Integer numberOfGuests,
-        String specialRequest) {}
+        String specialRequest,
+        Integer staffId) {} // who registers it (the logged-in waiter or manager), optional
 }
     
 

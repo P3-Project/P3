@@ -105,6 +105,9 @@ public class OrderService {
     public OrderDto addItem(Integer orderId, AddItemRequest req) {
         RestaurantOrder order = findOpen(orderId);
         MenuItem dish = menu.findById(req.itemId()).orElseThrow(() -> notFound("Retten findes ikke"));
+        if (Boolean.TRUE.equals(dish.getArchived())) {
+            throw conflict(dish.getName() + " er fjernet fra menuen");
+        }
         if (Boolean.TRUE.equals(dish.getOutOfStock())) {
             throw conflict(dish.getName() + " er udsolgt");
         }
@@ -115,7 +118,9 @@ public class OrderService {
         OrderItem existing = order.getItems().stream()
                 .filter(i -> !i.isSent()
                         && i.getMenuItem().getItemId().equals(dish.getItemId())
-                        && Objects.equals(i.getNote(), note))
+                        && Objects.equals(i.getNote(), note)
+                        // not if the price changed in between: each line keeps itw own price
+                        && Objects.equals(i.getUnitPrice(), dish.getPrice()))
                 .findFirst().orElse(null);
         if (existing != null) {
             existing.setQuantity(existing.getQuantity() + req.quantity());
@@ -130,6 +135,24 @@ public class OrderService {
         RestaurantOrder order = findOpen(orderId);
         OrderItem item = findItem(order, orderItemId);
         requireNotSent(item);
+        item.setQuantity(req.quantity());
+        item.setNote(cleanNote(req.note()));
+        return toDto(order);
+    }
+
+    // Edit a dish that was already sent, e.g. 5 -> 3 Moro, or "uden løg" added afterwards.
+    // The line is changed in place, so the kitchen screen shows the new quantity and note on its
+    // next refresh. To remove the dish completely, use voidItem instead (quantity is at least 1).
+    public OrderDto editSentItem(Integer orderId, Integer orderItemId, UpdateItemRequest req) {
+        RestaurantOrder order = findOpen(orderId);
+        OrderItem item = findItem(order, orderItemId);
+        if (!item.isSent())
+            throw conflict("Retten er ikke sendt endnu");
+        if (item.isVoided())
+            throw conflict("Retten er annulleret");
+        // A finished dish can't be made "more finished": extra portions are new dishes for the kitchen
+        if (item.isCompleted() && req.quantity() > item.getQuantity())
+            throw conflict("Retten er allerede lavet. Tilføj flere fra menuen i stedet");
         item.setQuantity(req.quantity());
         item.setNote(cleanNote(req.note()));
         return toDto(order);
@@ -165,6 +188,20 @@ public class OrderService {
     public OrderDto cancel(Integer orderId) {
         RestaurantOrder order = findOpen(orderId);
         order.cancel();
+        return toDto(order);
+    }
+
+    // Undo "close" or "cancel" (from the order history). Only possible while the
+    // table has no other open order, since a table can only have one.
+    public OrderDto reopen(Integer orderId) {
+        RestaurantOrder order = find(orderId);
+        if (order.isOpen())
+            throw conflict("Ordren er allerede åben");
+        Integer tableNumber = order.getRestaurantTable().getTableNumber();
+        if (orders.findByRestaurantTableTableNumberAndClosedAtIsNullAndCancelledAtIsNull(tableNumber).isPresent()) {
+            throw conflict("Bord " + tableNumber + " har allerede en åben ordre");
+        }
+        order.reopen();
         return toDto(order);
     }
 
@@ -259,7 +296,7 @@ public class OrderService {
        i.getOrderItemId(),
        i.getMenuItem().getItemId(),
        i.getMenuItem().getName(),
-       i.getMenuItem().getPrice(),
+       i.getUnitPrice(), // the price when it was ordered, not today's menu price
        i.getQuantity(),
        i.getNote(),
        i.getSentAt(),

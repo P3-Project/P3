@@ -46,6 +46,13 @@ public class OrderController {
         return service.updateItem(orderId, orderItemId, req);
     }
 
+    // Edit a dish that's already in the kitchen: new quantity and/or note
+    @PutMapping("/{orderId}/items/{orderItemId}/edit")
+    public OrderDto editSentItem(@PathVariable Integer orderId, @PathVariable Integer orderItemId,
+                                 @Valid @RequestBody UpdateItemRequest req) {
+        return service.editSentItem(orderId, orderItemId, req);
+    }
+
     @DeleteMapping("/{orderId}/items/{orderItemId}")
     public OrderDto removeItem(@PathVariable Integer orderId, @PathVariable Integer orderItemId) {
         return service.removeItem(orderId, orderItemId);
@@ -60,6 +67,10 @@ public class OrderController {
 
     @PostMapping("/{orderId}/cancel")
     public OrderDto cancel(@PathVariable Integer orderId) { return service.cancel(orderId); }
+
+    // Undo close/cancel: open the order again
+    @PostMapping("/{orderId}/reopen")
+    public OrderDto reopen(@PathVariable Integer orderId) { return service.reopen(orderId); }
 
     // Remove a dish that's already in the kitchen
     @PostMapping("/{orderId}/items/{orderItemId}/void")

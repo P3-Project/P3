@@ -24,7 +24,8 @@ public class MenuScraper{
         Integer price,
         String priceText,
         boolean lunchOffer,
-        boolean charcoalGrill
+        boolean charcoalGrill,
+        String station // "PIZZA" or "GRILL", see stationFor()
     ) {}
 
     // Categories with a different layout: add these by hand instead
@@ -80,7 +81,9 @@ public class MenuScraper{
                 Matcher p = PRICE.matcher(priceText);
                 Integer price = p.find() ? Integer.parseInt(p.group(1)) : null;
 
-                dishes.add(new ScrapedDish(category, number, nameAndDesc[0], nameAndDesc[1], price, priceText, lunchOffer, charcoalGrill));
+                String station = stationFor(category, nameAndDesc[0]);
+
+                dishes.add(new ScrapedDish(category, number, nameAndDesc[0], nameAndDesc[1], price, priceText, lunchOffer, charcoalGrill, station));
             }
         }
 
@@ -98,9 +101,31 @@ public class MenuScraper{
         int i = 0;
         while (i < words.length && !startsDescription(words[i])) i++;
 
+        // A count at the end of the name belongs to the description: "GRÆSK BØF 4 stk. krydrede ..."
+        // -> "GRÆSK BØF" + "4 stk. krydrede ...". Not when "med" or "-" follows, because then the
+        // number is part of the name ("DELUXE 1 med tomatsauce", "BURGER 1 - ca. 200g").
+        if (i > 1 && i < words.length && words[i - 1].matches("\\d+")
+                && !words[i].equals("med") && !words[i].startsWith("-")) {
+            i--;
+        }
+
         String name = String.join(" ", java.util.Arrays.copyOfRange(words, 0, i));
         String description = String.join (" ", java.util.Arrays.copyOfRange(words, i, words.length));
+        description = description.replaceFirst("^-\\s*", ""); // "- ca. 200g" -> "ca. 200g"
         return new String[] {name, description};
+    }
+
+    // Which kitchen makes the dish. PPSH's pizza kitchen only makes what is baked in the pizza
+    // oven, everything else is made in the grill kitchen, the main kitchen (Section 2.2).
+    // The charcoal-grill marker alone is not enough: burgers and pan-fried steaks have no marker
+    // but are still made in the grill kitchen.
+    private static String stationFor(String category, String name) {
+        String c = category.toLowerCase();
+        String n = name.toLowerCase();
+        boolean pizzaOven = c.contains("pizza") || n.contains("pizza")          // all pizzas, also children's pizza
+                || n.startsWith("halv indbagt") || n.startsWith("indbagt kebab") // baked inside pizza dough
+                || n.startsWith("hvidløgsbrød") || n.startsWith("pestrobrød");   // bread from pizza dough
+        return pizzaOven ? "PIZZA" : "GRILL";
     }
 
     private static boolean startsDescription(String word){
