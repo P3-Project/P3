@@ -14,7 +14,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import dk.aau.ppsh.backend.menu.MenuItem;
 import dk.aau.ppsh.backend.menu.MenuItemRepository;
-import dk.aau.ppsh.backend.order.OrderDtos.*;
 import dk.aau.ppsh.backend.order.OrderDtos.AddItemRequest;
 import dk.aau.ppsh.backend.order.OrderDtos.CreateOrderRequest;
 import dk.aau.ppsh.backend.order.OrderDtos.KitchenItemDto;
