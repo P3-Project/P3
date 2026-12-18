@@ -145,6 +145,7 @@ export function useTableOrder(tableNumber: number){
 
         send: () => order && run(() => api.send(order.orderId)),
 
-        close: () => order && run(() => api.close(order.orderId)),
+        close: (onDone: () => void) =>
+            order && mutation.mutate(() => api.close(order.orderId), {onSuccess: onDone}),
     };
 }

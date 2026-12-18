@@ -74,10 +74,7 @@ function TableOrder({ tableNumber, menuItems, onBack }: { tableNumber: number; m
           onNote={order.setNote}
           onSend={order.send}
           onCancel={order.removeUnsent}
-          onClose={() => {
-            order.close();
-            onBack(); // the table has paid -> back to the overview
-          }}
+          onClose={() => order.close(onBack)} // once the server has closed it, it goes back ot the overview.
         />
       }
     />
