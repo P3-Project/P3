@@ -1,4 +1,5 @@
 import { apiClient,sendJson } from "../../lib/api-client";
+import { currentStaff } from "@/lib/session";
 
 // Mirrors ReservationDto in ReservationDtos.java
 export type ReservationStatus = "booked" | "seated" | "completed" | "cancelled" | "no_show";
@@ -71,7 +72,7 @@ export function getFreeTables(r: Reservation) {
 
 // POST/api/reservations
 export function createReservation(data: NewReservation) {
-  return sendJson<Reservation>("/reservations", "POST", data);
+  return sendJson<Reservation>("/reservations", "POST", { ...data, staffId: currentStaff()?.staffId ?? null });
 }
 
 // PUT /api/reservations/{id} -> only allowed while the reservation is booked
