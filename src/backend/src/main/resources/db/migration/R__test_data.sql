@@ -58,15 +58,3 @@ INSERT INTO reservation_table (reservation_id, table_number) VALUES
     (4, 10),           -- Peter: table 10 (6 seats) - cancelled, so table 10 is free
     (5, 19), (5, 20),  -- Familien Hansen: tables 19 + 20 pushed together (6 + 4 seats)
     (6, 23);           -- Lars: table 23 (4 seats) - no-show, so table 23 is free
-
-
--- ---------- Orders (one open order per table, like the OrderService requires) ----------
--- No orders here on purpose. The dishes are loaded by MenuDataLoader (Java) after Flyway has run,
--- so this file can't know their ids. TestOrderSeeder creates the test orders with their dishes
--- instead (tables 1, 3, 4, 5 and 12), and only when there are no orders at all.
-INSERT INTO customer_order (table_number, staff_id) VALUES
-    (1, 2),   -- order 1: grill only
-    (3, 2),   -- order 2: mixed pizza + grill
-    (4, 2),   -- order 3: grill, 12 minutes old (yellow timer)
-    (5, 2),   -- order 4: pizza only, 16 minutes old (red timer)
-    (12, 2);  -- order 5: mixed, one item NOT sent yet

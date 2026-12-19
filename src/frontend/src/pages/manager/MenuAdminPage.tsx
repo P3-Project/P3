@@ -174,20 +174,35 @@ function DishRow({ dish, onEdit }: { dish: MenuItem; onEdit: () => void }) {
           </button>
         </td>
         <td className="px-4 py-2">
-          {confirmRemove ? (
-            // Same inline confirmation as elsewhere in the system
-            <div className="flex items-center justify-end gap-2 whitespace-nowrap">
-              <Button
-                variant="destructive"
-                className="h-10"
-                disabled={busy}
-                onClick={() => remove.mutate(dish.itemId)}
-              >
-                Fjern
-              </Button>
-              <Button variant="outline" className="h-10" onClick={() => setConfirmRemove(false)}>
-                Behold
-              </Button>
+                    {confirmRemove ? (
+            // Removing is permanent (there is no "restore"), so the confirmation says so,
+            // and offers "Udsolgt" for the common case: the dish is only out for tonight.
+            <div className="flex flex-col items-end gap-2">
+              <p className="text-right text-sm">
+                Fjern {toTitleCase(dish.name)} fra menukortet for altid?
+                <span className="block text-muted-foreground">Er den kun udsolgt i aften, så markér den som udsolgt.</span>
+              </p>
+              <div className="flex items-center justify-end gap-2 whitespace-nowrap">
+                {!dish.outOfStock && (
+                  <Button
+                    variant="outline"
+                    className="h-10"
+                    disabled={busy}
+                    onClick={() => {
+                      outOfStock.mutate({ id: dish.itemId, outOfStock: true });
+                      setConfirmRemove(false);
+                    }}
+                  >
+                    Markér udsolgt
+                  </Button>
+                )}
+                <Button variant="destructive" className="h-10" disabled={busy} onClick={() => remove.mutate(dish.itemId)}>
+                  Fjern for altid
+                </Button>
+                <Button variant="ghost" className="h-10" onClick={() => setConfirmRemove(false)}>
+                  Behold
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="flex justify-end gap-2">
