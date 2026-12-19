@@ -68,6 +68,10 @@ public class OrderController {
     @PostMapping("/{orderId}/cancel")
     public OrderDto cancel(@PathVariable Integer orderId) { return service.cancel(orderId); }
 
+    // Undo close/cancel: open the order again
+    @PostMapping("/{orderId}/reopen")
+    public OrderDto reopen(@PathVariable Integer orderId) { return service.reopen(orderId); }
+
     // Remove a dish that's already in the kitchen
     @PostMapping("/{orderId}/items/{orderItemId}/void")
     public OrderDto voidItem(@PathVariable Integer orderId, @PathVariable Integer orderItemId) {

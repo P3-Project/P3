@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 // --- Types: mirror OrderDto / OrderItemDto in OrderDtos.java
 
@@ -39,6 +39,26 @@ export function useOrderHistory(days: number){
             const res = await fetch(`/api/orders/history?days=${days}`);
             if(!res.ok) throw new Error("Kunne ikke hente ordrehistorikken");
             return res.json();
+        },
+    });
+}
+
+// POST /api/orders/{id}/reopen -> undo "paid" / "cancelled": the order is open again.
+// The server answers 409 with a Danish message if the table already has another open order.
+export function useReopenOrder() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async (orderId: number): Promise<OrderDto> => {
+            const res = await fetch(`/api/orders/${orderId}/reopen`, { method: "POST" });
+            if (!res.ok) {
+                const error = await res.json().catch(() => null);
+                throw new Error(error?.message || `Serverfejl (${res.status})`);
+            }
+            return res.json();
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({ queryKey: ["orders"] }); // history + open orders (the table is busy again)
+            queryClient.invalidateQueries({ queryKey: ["kitchen"] });
         },
     });
 }

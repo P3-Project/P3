@@ -28,6 +28,8 @@ export default function OrderPanel({ lines, isSaving, error, onChangeQuantity, o
   // The sent dish being edited in the "Ret" pop-up (null = pop-up closed)
   const [editing, setEditing] = useState<OrderLine | null>(null);
 
+  const [confirmClose, setConfirmClose] = useState(false);
+
   // samlet pris for hele ordren (cancelled dishes are not billed)
   const total = lines.filter((l) => !l.voidedAt).reduce((sum, line) => sum + line.price * line.quantity, 0);
   // knapperne skal kun virke hvis der er noget der ikke er sendt
@@ -108,11 +110,38 @@ export default function OrderPanel({ lines, isSaving, error, onChangeQuantity, o
         </div>
 
         {readyToClose ? (
-          // Everything is in the kitchen: the only thing left is the bill
-          <Button variant="outline" className="h-14 w-full text-base" onClick={onClose} disabled={isSaving}>
+          confirmClose? (
+         // Step 2: The waiter has to check the total before closing the table.
+         <div role="alertdialog" aria-label="Luk bord" className="space-y-3 rounded-xl border bg-muted/50 p-3">
+        <p className="font-medium">Har bordet betalt {formatPrice(total)}?</p>
+        <div className="flex gap-2">
+
+          <Button variant="outline" className="h-12 flex-1" onClick={() => setConfirmClose(false)}>
+            Tilbage
+            
+            </Button>
+            <Button className="h-12 flex-1" disabled={isSaving}
+            onClick={() => {
+              setConfirmClose(false);
+              onClose();
+            }}
+            >
             <Receipt />
+            Ja, luk bord
+            </Button>
+            </div>
+            </div>
+          ) : (
+
+            // everything is in the kitchen: only thing left is the bill
+
+            <Button variant="outline" className="h-14 w-full text-base" onClick={() => setConfirmClose(true)} disabled={isSaving}>
+              <Receipt />
             Betalt · luk bord
-          </Button>
+              
+            </Button>
+          )
+
         ) : (
           <div className="flex gap-2">
             <Button variant="outline" className="h-14 flex-1" onClick={onCancel} disabled={unsentCount === 0 || isSaving}>

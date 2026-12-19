@@ -1,5 +1,22 @@
 package dk.aau.ppsh.backend.order;
 
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import dk.aau.ppsh.backend.database.TestDatabase;
 import dk.aau.ppsh.backend.menu.MenuItem;
 import dk.aau.ppsh.backend.menu.MenuItemRepository;
 import dk.aau.ppsh.backend.order.OrderDtos.AddItemRequest;
@@ -9,24 +26,6 @@ import dk.aau.ppsh.backend.order.OrderDtos.OrderDto;
 import dk.aau.ppsh.backend.order.OrderDtos.OrderItemDto;
 import dk.aau.ppsh.backend.tables.RestaurantTable;
 import dk.aau.ppsh.backend.tables.RestaurantTableRepository;
-import dk.aau.ppsh.backend.database.TestDatabase;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-import org.springframework.context.annotation.Import;
-
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Integrationstests A15, A16, A18 og "Fund" (kapitel 12).
@@ -158,15 +157,13 @@ class OrderVoidAndKitchenIntegrationTest {
     // ---------- Fund: annullering af ordre med sendte retter ----------
 
     /**
-     * Dokumenterer et fund, ikke ønsket adfærd: når en ordre annulleres, forsvinder alle
-     * dens sendte, ikke-færdige retter fra køkkenets kø, og køkkenet får ingen besked.
-     * Årsag: findPendingForKitchen() udelukker annullerede ordrer, mens
-     * findUnacknowledgedVoids() kun kigger på retter med voidedAt, og cancel() sætter
-     * ikke voidedAt på dem. Testen skal ændres, hvis fejlen rettes (se kapitel 12.5).
+     Når en ordre er annulleret, bliver dens sendte, ikke-færdige retter markeret som 
+     anulleret. De forsvinder helt fra køkkenets kø, og har de været i køkkenet i mindst 3 minutter, får køkkenet besked om det. 
      */
+
     @Test
-    @DisplayName("Fund: annullering af ordre med sendte retter fjerner dem fra køkkenet uden besked")
-    void finding_cancellingOrderWithSentItemsRemovesThemFromKitchenSilently() {
+    @DisplayName("Annullering af ordre markerer de sendte retter som annulleret")
+    void cancellingOrderVoidsSentItems() {
         MenuItem pizza = dish(PIZZA_DISH);
         MenuItem grill = dish(GRILL_DISH);
         int orderId = newOrder().orderId();
@@ -180,13 +177,10 @@ class OrderVoidAndKitchenIntegrationTest {
         assertEquals("CANCELLED", cancelled.status());
         // 1) Retterne er væk fra køkkenskærmen ...
         assertTrue(mine(service.kitchenQueue(null), orderId).isEmpty());
-        // 2) ... og der kommer ingen annulleringsbesked i stedet ...
-        assertTrue(service.kitchenVoidNotices(null).stream().noneMatch(n -> n.orderId().equals(orderId)));
-        // 3) ... fordi retterne hverken er markeret som annulleret eller færdige
+        // 2) ... fordi retterne er markeret som annulleret.
         for (OrderItemDto item : cancelled.items()) {
             assertNotNull(item.sentAt());
-            assertNull(item.voidedAt());
-            assertTrue(!item.completed());
+            assertNotNull(item.voidedAt());
         }
     }
 
